@@ -46,33 +46,43 @@ class History:
             PRAGMA synchronous=NORMAL;
             CREATE TABLE IF NOT EXISTS track(id INTEGER PRIMARY KEY AUTOINCREMENT,body TEXT NOT NULL,lon REAL,lat REAL,flag INTEGER,dist REAL);
             CREATE INDEX IF NOT EXISTS by_body ON track(body,id);''')
+            if 'stamp' not in {r[1] for r in self.db.execute('PRAGMA table_info(track)')}:
+                self.db.execute('ALTER TABLE track ADD COLUMN stamp INTEGER')
+            if 'fix_age' not in {r[1] for r in self.db.execute('PRAGMA table_info(track)')}:
+                self.db.execute('ALTER TABLE track ADD COLUMN fix_age INTEGER')
             self.stats={n:[i,c,d] for n,i,c,d in self.db.execute('SELECT body,max(id),count(*),sum(dist) FROM track GROUP BY body')}
         except sqlite3.Error:self.err=True
 
     def summary(self,n):
         return [self.ver.get(n,0),*self.stats.get(n,[0,0,0])]
 
-    def store(self,name,pts,split=True):
+    def store(self,name,pts,split=True,stamps=None,ages=None):
         if self.err or name not in self.ver or not pts or len(pts)>250000 or not all(map(valid,pts)):raise ValueError()
+        if stamps is None:stamps=[None]*len(pts)
+        if not isinstance(stamps,list) or len(stamps)!=len(pts) or any(t is not None and
+            (type(t)!=int or not 946684800<=t<=4102444800) for t in stamps):raise ValueError()
+        if ages is None:ages=[None]*len(pts)
+        if not isinstance(ages,list) or len(ages)!=len(pts) or any(t is not None and
+            (type(t)!=int or not 0<=t<=2147483647) for t in ages):raise ValueError()
         if split or name not in self.stats:
             pts[0][2]|=2
             pts[0][3]=0
         with self.db:
-            self.db.executemany('INSERT INTO track(body,lon,lat,flag,dist) VALUES(?,?,?,?,?)',((name,*a) for a in pts))
+            self.db.executemany('INSERT INTO track(body,lon,lat,flag,dist,stamp,fix_age) VALUES(?,?,?,?,?,?,?)',((name,*a,t,s) for a,t,s in zip(pts,stamps,ages)))
             current=self.db.execute('SELECT last_insert_rowid()').fetchone()[0]
         _,count,total=self.stats.get(name,[0,0,0])
         self.stats[name]=[current,count+len(pts),total+sum(t[3] for t in pts)]
 
-    def record(self,loc,fix,dist):
+    def record(self,loc,fix,dist,age=0):
         if self.err:return
-        try:self.store(loc['name'],[[round(loc['lon'],8),round(loc['lat'],8),3 if fix else 0,round(dist,3)]],fix)
+        try:self.store(loc['name'],[[round(loc['lon'],8),round(loc['lat'],8),3 if fix else 0,round(dist,3)]],fix,[int(time.time())],[max(0,age)])
         except (sqlite3.Error,ValueError):self.err=True
 
     def action(self,a):
         n=a.get('world')
         if self.err or n not in self.ver:raise ValueError()
         if a['trail']=='import':
-            self.store(n,a['points'])
+            self.store(n,a['points'],stamps=a.get('stamps'),ages=a.get('ages'))
         elif a['trail']=='clear':
             if a.get('rev')!=self.summary(n)[:2]:return dict(error='changed')
             with self.db:self.db.execute('DELETE FROM track WHERE body=?',(n,))
@@ -82,6 +92,6 @@ class History:
         v,last,count,dist=self.summary(n)
         cursor=a.get('after',0) if a.get('generation')==v else 0
         if type(cursor)!=int or cursor<0 or cursor>last:cursor=0
-        data=self.db.execute('SELECT id,lon,lat,flag,dist FROM track WHERE body=? AND id>? ORDER BY id LIMIT 12000',(n,cursor)).fetchall()
-        return dict(world=n,generation=v,after=cursor,last=data[-1][0] if data else cursor,meta=[v,last,count,dist],points=[r[1:] for r in data])
+        data=self.db.execute('SELECT id,lon,lat,flag,dist,stamp,fix_age FROM track WHERE body=? AND id>? ORDER BY id LIMIT 12000',(n,cursor)).fetchall()
+        return dict(world=n,generation=v,after=cursor,last=data[-1][0] if data else cursor,meta=[v,last,count,dist],points=[r[1:5] for r in data],stamps=[r[5] for r in data],ages=[r[6] for r in data])
 

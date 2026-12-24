@@ -1,0 +1,349 @@
+﻿ESCOBARIUM 1.5    /    STRUDEL 5.7    /    24.12.2026
+Windows x64 · Funktionsprüfung und Datenübernahme
+
+UMSTIEG VON 1.0, 1.3.5, 1.4.X ODER 1.5 BETA
+
+1. Im alten Konsolenfenster Strg+C drücken. Die ZIP-Datei vollständig in
+   einen neuen, beschreibbaren Ordner entpacken. Den alten Ordner behalten.
+2. Für die Übernahme vor dem ersten Start die vorhandenen Dateien kopieren
+   • Flugbahnen.sqlite3 und gegebenenfalls Flugbahnen.sqlite3-wal und -shm
+   • Ziele.json, Karte.json, HUD-Einstellungen.json und language.txt
+   • Logbuch.json für deine bisherigen Aufgaben aus 1.4
+   Die alten Kopien unverändert aufbewahren. Keine laufenden Datenbanken kopieren.
+3. Im neuen Ordner Start.cmd öffnen. XYZ · Auto bleibt eingeschaltet.
+
+REISEFÜHRER   /   ERSTER TEST
+
+1. Im Reiter Reiseführer ein System, eine Welt und eine Kategorie wählen.
+   Probiere Pyro → Terminus → Natur & Höhlen → Rock Cave 11 (fauna).
+   Alternativ in Stanton nach „Javelin“ oder „Onyx“ suchen.
+2. „Kurs setzen“ speichert und wählt das genaue Bodenziel, öffnet die Karte
+   und fordert das HUD an. Einen identischen Punkt verwendet die App erneut.
+   Du fliegst selbst. Die Oberfläche steuert weder das Spiel noch den Chat.
+3. Im Spiel zum Planeten bzw. Mond fliegen und den vorgeschlagenen Quantum-
+   Marker in der Sternenkarte prüfen. Falls er fehlt, die Alternative nehmen.
+   Die Kilometerangabe am Marker ist der Bogen zum Ziel auf der Oberfläche.
+   Sichtbarkeit, Gelände und Zugang vor Ort prüfen.
+4. In Bodennähe als Pilot im Spielchat /showlocation eingeben. Kein Leerzeichen.
+   Erst nach einer gültigen Messung mit Telemetrie zeigen Karte und Vector-HUD
+   die geschätzte Richtung zum Ziel. Nach Sprüngen und vor der Landung erneut
+   messen. Die Schätzung berücksichtigt keine Hindernisse.
+5. Nur auf Nyx I ohne bestehende Kalibrierung direkt am bekannten Marker landen.
+   Dort /showlocation eingeben. Innerhalb von 90 Sekunden „Ort zuordnen“
+   öffnen und den tatsächlichen Ort wählen. Bei einem anderen Anflugpunkt
+   den vorausgefüllten Suchtext ändern. Eine falsche Zuordnung verschiebt
+   alle Positionen dieser Karte. Nach der Kalibrierung zum Ziel weiterfliegen.
+6. Das × schließt die Reisehinweise. Das Ziel bleibt in „Ziele“ gespeichert.
+   Bei Bedarf die Reise im Reiseführer erneut öffnen. Die Quellen der Bilder
+   stehen in Bildquellen.txt. Verlinkte Beispielbilder zeigen den Landschafts- oder
+   Anlagentyp und sind keine Bestätigung der Ansicht vom Ziel.
+
+NACHSCHLAGEN
+
+Erze → Gold → Raffinerien & Qualität bietet Verfahren und Stationswerte.
+Ein hoher Kostenwert bedeutet teurer. Die Angaben dienen zum Vergleichen.
+SCDB zeigt relative Anteile pro Gruppe. Die Anteile sind keine Prognose für
+einen bestimmten Scan. Nyx I enthält aktuell keine prozentualen Werte.
+Komponenten → Helix II Mining Laser → Gleiche Größe vergleichen. Unter
+„Bauplan & Materialien“ führt ein Klick auf ein bekanntes Erz in den Katalog.
+Bei FR-66 oder Titanium findest du SC Market mit Preisen je angebotener
+Einheit. Bei Titanium ist die Einheit ein Container. UEX-Kaufgesuche pro SCU
+separat lesen. Die Schaltflächen „Online abrufen“ sind freiwillig.
+
+PERSÖNLICHES LOGBUCH
+
+Unter Logbuch eine Aufgabe anlegen, etwa „5 SCU Titan kaufen“ mit Ort „Levski“.
+Titel, Ort und Notizen bleiben nach dem Ausloggen lokal in Logbuch.json.
+Der Kreis hakt eine Aufgabe ab. Unter Erledigt kannst du sie wieder öffnen.
+MEINE AUFGABEN IM HUD
+
+Der Kompass bleibt mittig. Rechts daneben stehen die ersten fünf offenen
+Aufgaben in der Reihenfolge des Logbuchs. Bei sechs offenen Aufgaben steht
+oben „5 / 6“. Beim Abhaken rückt die nächste nach. Aufgaben für den aktuellen
+Ort haben Vorrang. Dann folgen die angeheftete und die neuesten Aufgaben.
+„Hier“ kennzeichnet einen passenden Ort, ein Stern die angeheftete Aufgabe.
+Die Notizen bleiben im Logbuch. Lange Texte werden im HUD gekürzt.
+Der Selbsttest und das Browser-Widget zeigen keine Aufgaben.
+
+„Im HUD anzeigen“ blendet die Liste ein oder aus. Das HUD-Menü steuert
+Größe, Transparenz, Bildschirm und Position für beide Fenster. Bei sehr
+wenig Platz liegt die Liste rechts versetzt unter oder über dem Kompass.
+Für die Ansicht direkt daneben bei Bedarf die HUD-Größe verkleinern.
+
+Über „HUD → Einblenden“ den Kompass öffnen. Optional im Logbuch „HUD bei
+Live-Verbindung mit offenen Aufgaben starten“ aktivieren. Dann blendet sich
+der Kompass beim ersten Telemetrieempfang nach einem Neustart von Escobarium
+ein, falls offene Aufgaben vorhanden sind und die Liste eingeblendet ist.
+
+Die Ortserinnerung nutzt den Ortsnamen, die Orts-ID oder den Himmelskörper
+aus der Live-Telemetrie. „Levski“, „Левски“ und „Левский“ sind hinterlegt.
+Wenn das Spiel nur den Planeten oder das System meldet, wird eine Station
+darin nicht automatisch erkannt. Für solche Fälle die Aufgabe anheften.
+
+FLUGLINIEN
+
+Mit /showlocation starten. Die Schätzung folgt dem Bugkurs und der
+Geschwindigkeit. Die Farbe hängt vom Alter der letzten Messung ab.
+  Grün            unter 5 Minuten
+  Gelb            ab 5 Minuten
+  Rot             ab 10 Minuten
+  Rot gestrichelt ab 15 Minuten
+  Hellblau        alte Flugbahnen ohne gespeichertes Messalter
+
+Auch frühere Flüge mit gespeichertem Messalter nutzen die neuen Zeitgrenzen.
+Unter „Verlauf“ findest du die Legende. Eine neue Messung beginnt einen
+neuen Abschnitt. Distanz und Richtung können mit der Zeit erheblich abweichen,
+besonders bei Seitenflug. Vor dem Anflug auf ein Ziel erneut messen.
+Bei Datenlücken, Quantumsprüngen oder unbrauchbaren Flugdaten pausiert die
+Schätzung. In Bodennähe /showlocation erneut eingeben. Die bisherige Spur
+bleibt gespeichert. Ein geschätzter Überflug bestätigt keinen Scan.
+
+WEITERE FUNKTIONEN
+
+XYZ · Auto ist beim Start aktiv. Die Anwendung prüft die Zwischenablage
+lokal auf neue Koordinaten, solange der Windows-Dienst läuft. Zum Beenden
+Strg+C in der Konsole drücken oder „Dienst beenden“ wählen. Es gibt keinen
+Schalter mehr unter der Karte oder im Anflugplaner. Regelmäßig neu messen, um die Schätzung zu korrigieren.
+
+Für Vulkan unter Windows 11 zuerst HUD.txt lesen.
+
+ERSTER START
+Alles in einen neuen Ordner entpacken und Start.cmd öffnen. Das Fenster
+offen lassen. Für den ersten Test ist kein Spielstart erforderlich.
+Das alte Programm bleibt in seinem Ordner. Eigene Daten nur bei beendeten
+Diensten kopieren. Details stehen in Liesmich.txt.
+
+TEST 1.5    /    ZIELFÜHRUNG
+
+Für den Test mit zwei Monitoren zuerst HUD.txt lesen. In einem neuen Ordner
+sind alle Bildschirme für die normale Zielführung ausgewählt. Ein Klick auf
+„Speichern + HUD starten“ bei einem Kartenort beendet den HUD-Selbsttest.
+Der eigene Pfeil bleibt bei eingeschalteter Verfolgung zentriert. Die Schätzung
+läuft bei brauchbaren Flugdaten auch nach 15 Minuten weiter. Mit /showlocation
+neu messen. Der gemessene Punkt bleibt bei gleicher Flugumgebung sichtbar.
+
+POSITION UND INSTRUMENTE
+
+1. Starte die Demo. Oben steht der Kurs, links das Tempo, rechts der
+   Abstand zum Boden. „Kurven“ blendet den Verlauf ein oder aus. Die Demo nutzt
+   simulierte Werte, im Spiel füllen sich die Kurven über 60 Sekunden.
+   Grün zeigt die Höhe über dem Referenzniveau, Hellblau den Abstand
+   zum Boden. Grau zeigt die Differenz, also die Höhe des Geländes.
+   Die Beschleunigung wird aus der Geschwindigkeitsänderung berechnet.
+   Bei Lücken gibt es keine erfundenen Messwerte. Beende die Demo.
+
+2. Verbinde die Telemetrie wie in Abschnitt B. Im Pilotensitz nahe
+   dem Boden im Spielchat /showlocation ohne Leerzeichen absenden.
+   Die App prüft automatisch den Textanfang der Zwischenablage
+   lokal. Beim Einschalten vorhandene XYZ sind nur Vergleichswerte.
+   Sie werden nicht als neue Positionsmessung verwendet.
+   Bei blockierter Zwischenablage versucht sie es mehrfach.
+
+3. Die Statuszeile unter der Karte zeigt den Empfang an. Bei gültiger
+   Position und Live-Flugdaten zentriert die Karte den Positionspfeil.
+   0 m Flugstrecke im Stand ist korrekt. Der Flugweg zwischen zwei
+   Messungen ist geschätzt. Wiederhole /showlocation vor der Landung.
+   Fehlen Kurs oder Höhenwert, bleibt bei bekannter Welt die letzte
+   Messung in Orange sichtbar. Ein früherer Kurs wird kurz angezeigt.
+   Bei widersprüchlichen Welten oder einem Sprung erneut messen.
+   Ohne Kartenbezug auf Nyx I gilt der Abschnitt in Liesmich.txt.
+
+4. Falls die automatische Erfassung ausbleibt, sofort nach /showlocation
+   „XYZ ↓“ anklicken. Das liest die aktuelle Zwischenablage genau einmal.
+   Wahlweise „Strg+V“ anklicken, die vollständige Zeile einfügen und „Prüfen“
+   wählen. Alternativ Strg+V direkt auf der freien Navigationsansicht.
+   Nur die aktuelle Coordinates-Zeile verwenden. Die Einfügezeit kann
+   von der Messzeit abweichen. Durch die Planetenrotation verschiebt
+   sich dann der Längengrad. Daher ist das Ergebnis eine ungefähre
+   Kartenmarke ohne Peilung, Speichern als Live-Ziel oder Flugspur.
+   Der nächste automatisch erfasste Befehl startet die Peilung wieder.
+   Das Listensymbol öffnet Messungen mit Uhrzeit und eine Diagnose.
+   „Leseversuche“ zählt Prüfungen, „Änderungen“ die Windows-Meldungen.
+   „event“ bedeutet Empfang nach einer Meldung, „scan“ bedeutet Empfang
+   durch die zusätzliche Prüfung. Die Diagnose enthält keinen Fremdtext.
+
+DATEN AUS 1.2 ODER 1.3
+Beide Dienste zuerst mit Strg+C beenden. Im neuen, noch unbenutzten
+Ordner können Kopien von Ziele.json, Karte.json, Flugbahnen.sqlite3,
+HUD-Einstellungen.json und language.txt abgelegt werden. Eine eventuell
+vorhandene Flugbahnen.sqlite3-wal dabei mitkopieren. Den alten Ordner
+behalten. Der Windows-Tresor wird von beiden Versionen gemeinsam genutzt.
+„Passphrase löschen“ wirkt deshalb auch für 1.2 und 1.3.
+
+КРАТКИЙ ТЕСТ 1.3
+Распакуй архив в новую папку и запусти Start.cmd. Подключи телеметрию,
+введи /showlocation в чате игры. Считывание координат включено по умолчанию.
+Служба проверяет буфер обмена локально до её остановки (Ctrl+C в консоли).
+Зелёная стрелка показывает расчётную позицию. Если метки нет, сразу нажми
+«XYZ ↓» или Ctrl+V в окне навигации. Оранжевая метка приблизительная.
+Для ведения по маршруту нужен новый автоматический замер. «Графики»
+показывают последние 60 секунд. Демо доступно без подключения.
+HUD → «Проверка · Демо» показывает компас на каждом мониторе. Выбери
+нужный номер и нажми «Показать».
+
+WEITERE FUNKTIONEN AUS 1.2
+
+A   Flugverlauf und Erkundung
+Unter Navigation „Demo testen“ wählen. Unten neben „Flugbahnen“ auf
+„Verlauf · Gesamt“ klicken. Auf schmalen Bildschirmen steht dort nur
+der gewählte Zeitraum. Zwischen Heute, 7, 30, 90 Tagen und Gesamt wechseln.
+Die Demo hat vier simulierte Zeiträume und schreibt keine Spuren auf die
+Festplatte. „Unerkundete Gebiete abdunkeln“ aktivieren, dann „Zur Karte“.
+Mit Suchbreite 2500 m ist der Effekt in der Übersicht gut zu erkennen.
+
+Rechts zentriert das Fadenkreuz einmalig. Das Schloss hält das Schiff in
+der Mitte, auch beim Zoomen. Zum Lösen das Schloss erneut anklicken oder
+die Karte ziehen. Die Taste „Auto“ wechselt die Welt, wenn sie erkannt wird.
+Beim Überfahren der Symbole mit der Maus erscheint eine kurze Erklärung.
+
+Echte Flugspuren bleiben pro Himmelskörper in Flugbahnen.sqlite3 erhalten.
+Vor der Übernahme die alte Anwendung beenden, den Ordner sichern und nur
+Kopien der Daten in den neuen Ordner legen. Escobarium ergänzt die Zeitspalte
+beim ersten Öffnen. Alte Punkte ohne Zeitstempel erscheinen unter „Gesamt“
+und „Ohne Datum“. Kalendertage richten sich nach der lokalen PC-Zeit, der
+gewählte letzte Tag zählt mit. Export umfasst alle Spuren der Welt inklusive
+vorhandener Zeitangaben. Löschen ist nur bei „Gesamt“ möglich.
+
+Fläche und Anzahl naher Orte sind Schätzungen. Das Raster auf der Kugel
+zählt überlappende Suchstreifen einmal. Die Suche verwendet die aktuelle
+Suchbreite auch für frühere Flüge. 0 m ergibt keine Flächenabdeckung.
+Auf der Karte werden schmale Streifen zur besseren Sichtbarkeit verbreitert.
+Nahe Orte liegen höchstens ungefähr 1 km von der Bodenspur entfernt.
+Das belegt weder einen Besuch am Boden noch einen Scan. Die Statistik ist
+eine Momentaufnahme beim Öffnen. Bei sehr großen Datenmengen kann „—“
+erscheinen. Dann einen kürzeren Zeitraum auswählen.
+
+B   Verbindung und neuer Hinweis
+Die Einrichtung steht direkt über der Karte. In Star Citizen unter
+Options → Comms, FOIP, VR & Head Tracking → Game Telemetry auf Yes stellen.
+Local Services Access auf Local Only lassen. Die Game Telemetry Passphrase
+ins Feld kopieren. Das ist kein Kontopasswort. Zum automatischen Verbinden
+den Haken gesetzt lassen. Die Speicherung erfolgt erst nach dem ersten
+empfangenen Datenpaket in der Windows-Anmeldeinformationsverwaltung unter
+Escobarium/StarCitizen/LocalTelemetry und gilt für dieses Windows-Konto.
+Das Geheimnis liegt nicht in der ZIP, im Browser-Speicher oder im Flugarchiv.
+Bei Speicherfehlern die Meldung in der Verbindungsansicht beachten.
+
+Bei einem Abbruch versucht die App mit offenem Browser erneut zu verbinden.
+Bei abgelehnter Passphrase endet der automatische Versuch. Die neue Phrase
+einfügen. Oben rechts über den Verbindungsstatus lassen sich die Verbindung
+pausieren und die hinterlegte Phrase löschen. Löschen der App-Dateien allein
+entfernt die Windows-Anmeldeinformation nicht. Auf fremden PCs Haken entfernen.
+
+Im Pilotensitz in Bodennähe
+/showlocation im Spielchat eingeben. Die Position wird zum Messzeitpunkt
+erfasst und anschließend geschätzt. Auf den Hinweis nach einem Sprung oder
+bei veralteter Messung achten. Geschützschützen erhalten den Pilotenhinweis
+nicht.
+
+C   HUD prüfen
+„HUD“ öffnen, dann „Selbsttest · Demo“. Auf jedem Bildschirm sollte ein
+nummerierter Kompass erscheinen. Den passenden Spielmonitor wählen.
+„Einblenden“ wechselt in den normalen Betrieb. Monitor, Position und Größe
+bleiben lokal gespeichert. Die Statusanzeige bestätigt die Zeichenausgabe,
+nicht die Sichtbarkeit über dem Spiel. Fehler und Prüfschritte siehe HUD.txt.
+
+1   WAS IST DIE LADUNG WERT?
+Erze → Stileron → Raffinierte Ware. Beispielmenge 2 SCU, Q = 700.
+Die Karten „Spieler suchen“ und „Spieler bieten an“ öffnen per Klick das
+höchste passende Gesuch bzw. das günstigste Angebot. „Q =“ und „Q ≥“ ändern
+auch das verlinkte Inserat. Die Zielseite kann zwischenzeitlich ablaufen.
+„Preise abrufen“ lädt NPC-Terminals und Spielerinserate von UEX. Über die
+drei aufklappbaren Zeilen siehst du die einzelnen Meldungen. Bei Spielern
+öffnet der Titel das jeweilige Inserat. Mit Q ≥ 700 siehst du auch höhere
+Qualitäten. Für die eigene Ware zuerst Q = auswählen. Der Filter betrifft
+Spieler und nutzt ausschließlich das strukturierte Qualitätsfeld von UEX.
+
+• NPC zeigt den höchsten gemeldeten Verkaufspreis unabhängig von der
+  aktuell abnehmbaren Menge, auch bei 0 SCU Nachfrage. Orange bedeutet
+  älter als sieben Tage oder ohne Datum. Prüfe das Terminal in der Tabelle.
+• Spieler suchen zeigt das höchste Kaufgesuch. Spieler bieten an zeigt
+  den niedrigsten Angebotspreis. Beides sind Inserate. Verfügbarkeit,
+  Qualität, Menge, Ort und Spielversion vor dem Handel selbst abgleichen.
+• Nur UEC/aUEC pro SCU mit positivem Preis, passender UEX-Artikelnummer,
+  gültigem Ablaufdatum und ohne Ausverkauft-Markierung. Keine Paket- oder
+  Stückpreise. Kein Treffer bedeutet fehlende vergleichbare Daten.
+• Σ rechnet pro eingegebener Verkaufsmenge, ohne Gebühren, Raffinerieverlust
+  oder Nachfrageprüfung. Rohware und raffinierte Ware getrennt auswählen.
+  Über „Fundorte“ kommst du direkt zu den Vorkommen und RS-Signaturen.
+• NPC-Daten vom 24.12.2026 sind enthalten. Die Meldungen können älter sein.
+  Spielerangebote gibt es erst nach Abruf. Bei Fehlern bleibt der letzte
+  Stand sichtbar. Der Zeitstempel oben nennt die Abrufzeit, nicht den Preiszeitpunkt.
+  Der lokale Zwischenspeicher gilt für NPC 30 Minuten und für Inserate
+  60 Sekunden. Auto prüft im sichtbaren Erzfenster alle fünf Minuten sowie
+  bei Erzwechsel und endet durch Abwählen oder Neuladen des Fensters.
+  UEX erhält die Artikel-ID für das gewählte Material und die üblichen
+  Verbindungsdaten. Kein Login, kein Handel über Strudel, keine Telemetrie.
+
+2   ANFLUG ZUM WRACK
+Außerhalb der Demo unter Navigation nach „Javelin“ suchen, Crashed Javelin
+auswählen und „Anflug planen“ anklicken. Auch für eigene Punkte verfügbar.
+Rechtsklick auf Karte → speichern und auswählen → Anflug planen.
+⊙ zentriert den Plan, × schließt ihn. Bei mehreren Routen mit ‹ › wechseln.
+
+• A ist der erste QT-Marker. B ist das Ziel des zweiten Sprungs.
+  Das weiße Kreuz zeigt den geplanten manuellen Ausstieg. Die Angabe
+  zu B ist eine geschätzte direkte Entfernung bei der eingetragenen Höhe.
+  40 km ist eine Modellannahme. Prüfe im Spiel, ob sich Verlauf, Höhe und
+  angezeigte Restdistanz überhaupt mit diesem Modell vergleichen lassen.
+• Ab dem Ausstieg die Richtung zum sichtbaren Marker C nutzen. Die Distanz
+  in Schritt 3 beschreibt den Bodenbogen bis zum Ziel. Kontrollabstände
+  gelten für den Zielpunkt auf der idealisierten Kugeloberfläche. Hindernisse
+  und Gelände beachten. Die Linie in Richtung C ist keine Sinkflugvorgabe.
+• Türkis ist die gedachte Flugbahn bis zum Ausstieg. Blau gestrichelt
+  verläuft der verbleibende Weg zu B. Gold markiert den Endanflug und die
+  gestrichelte Verlängerung zu C. Nahe Symbole durch Zoomen trennen.
+• Ohne sichtbaren Marker eine Alternative wählen. Die Option für Marker
+  hinter dem Horizont nur nutzen, wenn das HUD sie wirklich anzeigt.
+  Ist keine passende Geometrie vorhanden, bleiben der nächste bekannte
+  QT-Marker und die Kontrollabstände. Die Auswahl ist ein Modellvorschlag,
+  keine Zusage, dass der Spielclient einen bestimmten Sprung zulässt.
+• Mit verbundener Telemetrie nach dem Ausstieg in Bodennähe /showlocation
+  erneut erfassen. Bei gültiger Position zeigt der Plan für maximal 60 s
+  die geschätzte Entfernung und ggf. die Links-/Rechtskorrektur relativ
+  zu einem geeigneten Marker. Ein Punkt auf Nyx I braucht dafür die lokale
+  Kalibrierung. Für die gewohnte Peilung Plan schließen und Ziel auswählen.
+• Eigener geometrischer Entwurf, inspiriert durch massaras Vorschlag.
+  Zwei Sprünge plus Endanflug sind experimentell. Es werden keine Tasten
+  betätigt oder Schiffsaktionen ausgeführt. Bitte beim Test Startmarker,
+  zweiten Marker, Höhe, Restdistanz, sichtbare Marker und Abweichung notieren.
+
+3   ORTE AUF NYX I UND IM ALL
+Unter „Verbinden“ → „Ortserkennung“ die eigene LIVE/Game.log mit Edge
+oder Chrome auswählen. Bei unterstütztem Dateizugriff liest der Browser
+Änderungen etwa alle 2,3 s nach. „Einmal lesen“ analysiert einen Schnappschuss.
+Für den Start werden höchstens die letzten 32 MiB ausgewertet. Das × beendet
+die Beobachtung und entfernt die Liste. Nach einem Spielneustart die Datei
+bei Bedarf neu auswählen. Die Logdatei bleibt im Browser auf diesem Rechner.
+
+Die App verknüpft die ID des ausgewählten Ziels mit einem benannten Eintrag
+und einer gemeldeten QT-Ankunft desselben Schiffs innerhalb von zehn Minuten.
+Das ist eine Zuordnung mit Unsicherheit. Geladene Orte allein lösen keine
+Positionsmeldung aus. „Inventar“ und „Routenstart“ sind nur Hinweise.
+Ein alter Logeintrag ist keine aktuelle Position. Nur eine frische, eindeutig
+zugeordnete Ankunft aus der laufenden Beobachtung kann bei fehlender
+Telemetrie-Ortsangabe kurz die automatische Kartenwahl ergänzen. Einträge mit
+Pfeil öffnen die Karte. Weltraumorte bekommen keine erfundene Bodenposition.
+
+Für lokalisierte Versionen unter „Ortsnamen laden“ je eine bereits vorhandene
+englische und übersetzte global.ini zusammen wählen. Alternativ eine UTF-8-
+Textdatei mit einer Zuordnung pro Zeile, links der Name oder die Kennung aus
+dem Spiel, rechts die genaue Kartenbezeichnung. Beispiel
+Обломки Джавелина=Crashed Javelin
+Die Zuordnungen gelten für die Sitzung. Die App öffnet keine Data.p4k.
+Die Ortssuche enthält auch 230 Weltraumeinträge aus Quantum und UEX.
+Nicht jede Station ist erfasst.
+
+QUELLEN UND TESTSTAND
+https://api.uexcorp.uk/2.0/commodities
+https://api.uexcorp.uk/2.0/commodities_prices_all
+https://api.uexcorp.uk/2.0/commodities_raw_prices_all
+https://api.uexcorp.uk/2.0/marketplace_listings
+https://api.uexcorp.uk/2.0/space_stations
+https://github.com/Sammmy1036/Quantum/blob/main/locations.json
+Weitere Quellen und Hinweise in Liesmich.txt und Quellen-Quantum.txt.
+
+Geprüft mit lokaler Python-Umgebung, Chromium und simulierter Spieltelemetrie. Kein Testflug im
+Spiel und kein direkter Windows-Start in der Entwicklungsumgebung.
+
+Windows-Anmeldeinformationen und Win32-HUD wurden mit simulierten Aufrufen geprüft.

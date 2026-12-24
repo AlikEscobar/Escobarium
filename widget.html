@@ -1,0 +1,8 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Escobarium · HUD</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;background:#061722;color:#e0f6ff;display:grid;place-items:center;overflow:hidden;font:600 clamp(12px,3vw,20px)/1.45 "Segoe UI",Arial,sans-serif}
+canvas{display:block;width:100%;height:100%;object-fit:contain;position:fixed;inset:0}
+[hidden]{display:none}#state{text-align:center;padding:8px}#state:before{content:'ESCOBARIUM   /   HUD';letter-spacing:.15em;font-size:.75em;color:#52e7e0;display:block;margin-bottom:3px}
+</style></head>
+<body><canvas hidden aria-label="HUD"></canvas><div id="state">…</div><script src="/display.js"></script><script src="/widget.js"></script></body></html>

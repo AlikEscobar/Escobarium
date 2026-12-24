@@ -35,7 +35,7 @@ document.querySelectorAll('[title],[placeholder],[aria-label]').forEach(x=>{
  }
 })
 function localize(){
- document.documentElement.lang=codes[lang];document.title='Escobarium 1.0 · Strudel 5.2 · '+tr('Navigation')
+ document.documentElement.lang=codes[lang];document.title='Escobarium 1.5 · Strudel 5.7 · '+tr('Navigation')
  for(let f of bindings)f()
  summary.innerHTML=flag(lang)+codes[lang].toUpperCase()+' ⌄'
  summary.setAttribute('aria-label',['Sprache','Язык','Language','Langue','Idioma'][lang])

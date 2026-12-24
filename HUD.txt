@@ -1,19 +1,120 @@
-﻿STRUDEL 5.2.0   /   Windows x64   /   HUD
+﻿Für „Meine Aufgaben“ rechts vom Kompass siehe Testflug.txt.
 
-1. Star Citizen im rahmenlosen Fenster starten. Im exklusiven Vollbild kann
-   das Spiel das Overlay verdecken. Strudel über Start.cmd öffnen.
-2. Oben auf HUD klicken. Monitor und Größe wählen. Monitor 1 ist der primäre
-   Windows-Bildschirm. „Position“ wechselt zwischen oben und unten.
-3. „Demo“ zeigt einen simulierten Flug. Noch einmal „Demo“ drücken, um zur
-   echten Anzeige zu wechseln. Die Demo ist unabhängig von der Cockpit-Demo.
-4. Über „Verbinden“ die Telemetrie wie bisher aktivieren. Unter Navigation ein
-   gespeichertes Bodenziel wählen. „/showlocation erfassen“ aktivieren und
-   /showlocation im Spielchat eingeben. Das Browserfenster offen lassen.
-5. „HUD“ und „Einblenden“ wählen, falls ausgeblendet. Strg + Alt + F9
-   schaltet die Anzeige systemweit um und beendet die HUD-Demo. Falls der
-   Hotkey belegt ist, funktioniert der Schalter im Browser weiterhin.
+VECTOR    /    ESCOBARIUM 1.5    /    ZWEI MONITORE
 
-Die Mitte zeigt deinen Bugkurs. Die goldene Raute markiert den Zielkurs.
+Bei Anzeigeproblemen zuerst diesen Test durchführen. Vulkan, Vollbild und die gewohnte
+Auflösung beibehalten. Du brauchst weder Game Bar noch eine Positionsmessung.
+
+1. Alten Escobarium-Dienst in dessen Konsole mit Strg+C beenden. Das neue ZIP
+   vollständig in einen separaten Ordner entpacken und Start.cmd öffnen.
+2. Unter HUD den Stil Vector wählen. Die Anzeige „links“ im HUD-Menü zeigt,
+   welche Nummer zu deinem Spielmonitor gehört. Die Nummerierung gilt innerhalb von Escobarium.
+3. „Selbsttest · Demo“ anklicken. Die Testkompasse zeigen Beispieldaten.
+   Star Citizen auf dem Spielmonitor aktivieren und zwei Sekunden warten.
+4. Bleibt der Kompass verdeckt, bei aktivem Spiel auf dem zweiten Bildschirm
+   unten im Testkompass den Wert des Spielmonitors ablesen.
+
+   M1 vorn     Windows ordnet das HUD vor dem aktiven Fenster ein.
+   M1 hinten   Das aktive Fenster liegt weiterhin vor dem HUD.
+   M1 —        Noch kein eindeutiger Vergleich möglich.
+   M1 vorn *   Der Stern markiert einen älteren Wert. Das gilt auch für hinten.
+
+Für M2 gilt dasselbe. Ein Strich beim anderen Monitor ist normal, wenn das
+Spiel nur einen Bildschirm belegt. Im HUD-Menü zeigt ↥ die Anzahl bestätigter
+Korrekturen seit Testbeginn. Bei einem Fensterwechsel kann sich der Wert für
+die Reihenfolge ändern. Zum Ablesen das Spiel im Vordergrund lassen.
+
+Die App vergleicht überlappende Fenster und versucht, den eigenen Kompass
+ohne Fokuswechsel nach vorn zu holen. Sie erkennt dabei nur die Reihenfolge
+der Fenster. Ob der Kompass im fertigen Vulkan-Bild erscheint, siehst du am
+Spielmonitor. Die Funktion ist auch während der normalen Zielführung aktiv.
+
+Mit „Test beenden“ das HUD ausblenden oder mit „Einblenden“ zur regulären
+Anzeige wechseln. Im normalen Betrieb erfasst XYZ · Auto neue Messungen
+aus /showlocation, solange der Dienst läuft.
+
+WEITERE OPTIONEN    /    GAME ASSIST UND EINSTELLUNGEN
+
+VULKAN UND GAME ASSIST  /  ESCOBARIUM 1.5
+
+Für Windows 11 mit aktueller Game Bar und Microsoft Edge. Die Spielgrafik
+bleibt auf Vulkan. Escobarium bietet eine kleine Webseite für ein
+angeheftetes Game-Assist-Widget. Sie greift nicht in den Spielprozess ein.
+Ob ein Widget in deinem Vollbildmodus sichtbar bleibt, hängt von der
+Grafikausgabe ab. Der Praxistest unter Star Citizen steht noch aus.
+
+1. Alten Dienst mit Strg+C beenden, ZIP vollständig in einen neuen Ordner
+   entpacken und Start.cmd öffnen. Konsole und Browserkarte offen lassen.
+2. Oben „HUD“ anklicken. Vector zeigt ein Kompassband, Orbit einen relativen
+   Richtungspfeil und Compact eine schmale Leiste. Diese Wahl gilt für beide
+   Anzeigen. Das Bild im Menü zeigt immer Beispieldaten.
+3. „HUD-Link kopieren“ anklicken. Das ersetzt den Inhalt der Zwischenablage.
+   Deshalb zuerst den Link einrichten und erst danach /showlocation ausführen.
+4. Zum Spiel wechseln. Win + G drücken, Edge Game Assist im Widget-Menü
+   öffnen, den Link in die Adressleiste einfügen und mit Enter bestätigen.
+   Über die Pinnadel anheften und mit Win + G zum Spiel zurückkehren.
+   Fenstergröße und Position kannst du in der Game Bar anpassen.
+5. Über die Game-Bar-Einstellungen die Transparenz im angehefteten Zustand
+   einstellen und bei Bedarf Mausklicks an das Spiel durchreichen lassen.
+   Der Regler im Escobarium-Menü betrifft die Vorschau und das separate
+   Windows-Fenster. 0 % ist deckend, 80 % weitgehend durchsichtig.
+6. Wähle auf der Karte „Speichern + HUD starten“ oder bei einem gespeicherten
+   Ort „HUD starten“. Bei aktiver lokaler Telemetrie einmal /showlocation im Spielchat absenden. Bleibe dazu in
+   Bodennähe. Bei roter Linie die Messung zur Korrektur wiederholen.
+7. Die Game-Assist-Seite liest unabhängig vom separaten Windows-Fenster.
+   „Ausblenden“ und Strg + Alt + F9 schalten nur das Desktop-HUD. Das Widget
+   wird über die Pinnadel gelöst und über die Game Bar geschlossen. Die
+   HUD-Demo liefert beiden Anzeigen Testwerte, bis du die Demo beendest.
+
+Fehler eingrenzen
+
+• Fehlt Game Assist, Windows 11, Edge und Game Bar prüfen. Falls schon
+  Win + G über dem Spiel nicht sichtbar ist, kann auch der HUD-Link dort
+  nicht angezeigt werden. Das Windows-HUD auf Monitor 2 bleibt nutzbar.
+• Bei „Offline“ Start.cmd prüfen. Bei ungültigem Link im HUD-Menü einen
+  neuen Link kopieren. Ein Browsertest des Links zeigt, ob Daten ankommen.
+• Zur Kontrolle kannst du die Demo starten. Erscheint „DEMO“, ist der
+  Leselink verbunden. Demo beenden und für die Navigation frisch messen.
+• Bei Grafikproblemen Widget schließen. Die Zielführung im normalen
+  Navigator kann unabhängig davon weiterlaufen.
+
+Datenschutz
+
+Der Link ist ein privater Leselink für die lokale HUD-Anzeige. Die Seite
+erhält ausschließlich Zeichenbefehle, darunter Zielname, Kurs, Distanz,
+Höhenwerte und Status. Keine Passphrase, XYZ oder Game.log. Du kannst den
+Link unter HUD widerrufen. Den Link und die Datei HUD-Link.json privat
+halten. Der Browser kann Adressen im Verlauf speichern und synchronisieren.
+Der lokale Dienst versucht, beim nächsten Start im gleichen Ordner den
+gleichen Port und Leselink zu verwenden. Ist der Port belegt, den alten
+Dienst beenden und den Link erneut kopieren. Die Anzeige selbst wird nach
+einem Neustart über die Game Bar wieder geöffnet, falls sie geschlossen ist.
+
+Microsoft-Hilfe
+https://support.microsoft.com/en-gb/edge/microsoft-edge-game-assist-faq
+
+STRUDEL 5.7   /   Windows x64   /   HUD
+
+1. Star Citizen starten und ins Cockpit setzen. Start.cmd öffnen, auf „Live“
+   warten und in Bodennähe /showlocation im Spielchat absenden.
+2. Einen Ort auf der Karte anklicken oder über die Suche wählen. Auf
+   „Speichern + HUD starten“ klicken. Die Auswahl wird lokal als Bodenziel
+   gespeichert. Bei einem bereits gespeicherten Ort genügt „HUD starten“.
+   Das beendet die HUD-Demo.
+3. Im neuen Ordner gilt zunächst „Alle Monitore“. HUD ×2 steht für zwei
+   angesteuerte Monitore. Um nur einen zu verwenden, oben auf HUD klicken
+   und den gewünschten Bildschirm wählen. Monitor 1 ist der Hauptmonitor.
+   Die Auswahl bleibt lokal gespeichert. Das HUD bleibt ein separates Fenster.
+4. Über „Selbsttest · Demo“ erscheint ein nummerierter Streifen mit einem
+   fiktiven Ziel. Für die Navigation mit dem gewählten Bodenziel wieder
+   „HUD starten“ drücken. Die Zielführung zeigt Namen, Sollkurs und Distanz.
+   „Anflug planen“ öffnet die Routenplanung.
+5. Wenn nur auf dem Spielmonitor die Anzeige fehlt, das Spiel minimieren.
+   Prüfen, ob der Streifen auf demselben Monitor zum Vorschein kommt.
+   Danach Star Citizen im rahmenlosen Fenster testen. Strg + Alt + F9
+   schaltet die Anzeige ein und aus, sofern der Hotkey verfügbar ist.
+
+Die Mitte zeigt deinen Bugkurs. Die hellblaue Raute markiert den Zielkurs.
 Ein Pfeil am Rand weist zu einem Ziel außerhalb des sichtbaren Ausschnitts.
 Links oder rechts neben dem Drehwinkel steht die nötige Drehrichtung.
 ~ bedeutet geschätzte Entfernung entlang der Oberfläche. ΔH ist die
@@ -24,3 +125,20 @@ Bei unbrauchbarer Peilung verschwindet der Richtungspfeil. Unter Navigation
 steht der genaue Grund. Das HUD liefert keine Kollisionswarnung.
 
 Bei Kartenpunkten wird die unbekannte Höhe als ΔH — dargestellt.
+
+FEHLERSUCHE
+• Kein Streifen auf dem Desktop trotz „Fenster an Windows übergeben“ – in der Monitorliste
+  alle Bildschirme testen. Mit „Position“ nach unten wechseln. Die Nummern
+  von Strudel können von denen in Windows abweichen. Nach dem Umstecken
+  eines Monitors die App komplett neu starten.
+• Auf dem Desktop sichtbar, im Spiel unsichtbar – den rahmenlosen Modus
+  prüfen und mit Strg + Alt + F9 aus- und wieder einschalten. Das Overlay
+  ist ein eigenes Windows-Fenster und wird nicht in den Spielprozess geladen.
+• HUD-Fehler – die Fehlerzeile notieren. „Neustart versuchen“ startet die
+  Ausgabe erneut. Bei Problemen nur diese Fehlermeldung weitergeben, keine
+  Passphrase, kein komplettes Konsolenfenster und keine lokalen Links.
+• Kompass ohne Zielraute – Demo beenden, Pilotensitz, Verbindung, Bodenziel
+  und Messung überprüfen. Eine neue Messung wird nach einem Sprung benötigt.
+• Die Einstellungen stehen in HUD-Einstellungen.json. Der optionale automatische HUD-Start
+  bei offenen Aufgaben lässt sich im Logbuch aktivieren. Das Tastenkürzel funktioniert bei laufendem Dienst,
+  wenn es nicht schon anderweitig vergeben ist.

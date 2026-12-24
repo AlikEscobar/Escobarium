@@ -1,0 +1,62 @@
+#trips{max-width:1540px;padding:clamp(18px,2.4vw,40px);padding-bottom:72px}
+.travelTop,.tripFilters,#systems,#postcards article>div>div,#journey>div:first-child{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.travelTop,#postcards article>div>div,#journey>div:first-child{justify-content:space-between}
+.travelTop h1{font-size:clamp(30px,3vw,50px);letter-spacing:-.04em;margin:0}
+#systems{padding:4px;border:1px solid #3c5167;border-radius:12px;background:#111e2c;gap:4px}
+#systems button{border:0;background:transparent;padding:10px clamp(14px,2.1vw,36px);font-size:16px;font-weight:650;color:#cbdbeb}
+#systems [aria-pressed=true]{background:var(--pearl);color:var(--navy)}
+.tripFilters{margin:20px 0 24px}.tripFilters select,.tripFilters input{width:auto;min-width:160px;padding:10px 12px;font-size:14px}.tripFilters input{flex:1;max-width:390px}
+#tripCount{color:var(--dim);margin-left:auto}
+#postcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#postcards article{border:1px solid #35485c;border-radius:15px;overflow:hidden;background:linear-gradient(150deg,#172b3e,#0d1927 84%);display:flex;flex-direction:column}
+#postcards figure{position:relative;margin:0;aspect-ratio:2.12;overflow:hidden;background:#192a3a}
+#postcards img{object-fit:cover;width:100%;height:100%;display:block;transition:transform .35s ease}
+@media(prefers-reduced-motion:no-preference){#postcards article:hover img{transform:scale(1.035)}}
+#postcards figure a,#postcards figure span{position:absolute;background:#061322d9;padding:5px 8px;color:#eff8ff;font-size:11px;border-radius:5px}
+#postcards figure span{left:10px;top:10px}#postcards figure a{right:7px;bottom:7px;text-decoration:none}
+#postcards article>div{padding:19px 21px;display:flex;flex-direction:column;flex:1}
+#postcards small{color:#90e0ea;text-transform:uppercase;letter-spacing:1.55px;font-weight:650;font-size:11px}
+#postcards h2{font-size:clamp(21px,1.65vw,27px);line-height:1.12;letter-spacing:-.55px;margin:8px 0}
+#postcards p{font-size:15px;line-height:1.48;color:#cfdeed;margin:0 0 18px}
+#postcards strong{margin-top:auto;color:#d0f9a9;font-size:13px;font-weight:600}
+#postcards article>div>div{border-top:1px solid #324559;margin-top:15px;padding-top:14px}
+#postcards a,.intel a{color:#b1ccdf;font-size:13px;text-decoration:none}
+#postcards a:hover,.intel a:hover{text-decoration:underline;color:white}
+#postcards button{font-size:14px;padding:9px 16px}
+#cockpit:has(#journey:not([hidden])):has(#planner[hidden]){grid-template-columns:minmax(0,1fr) clamp(275px,23vw,370px)}
+#planner:not([hidden])+#journey{display:none}
+#journey{min-height:0;overflow:auto;background:linear-gradient(160deg,#17293c,#0b1725);padding:12px 18px;border-left:1px solid #495a71}
+#journey button{padding:6px 10px;font-size:13px}
+#journey h2{letter-spacing:-.5px;font-size:22px;margin:14px 0 10px}
+#journey ol{list-style:none;padding:0;counter-reset:stop;margin:4px 0 10px}
+#journey li{position:relative;counter-increment:stop;padding:12px 0 10px 34px;border-top:1px solid #314356;font-size:14px;color:#f5faff}
+#journey li:before{content:counter(stop);position:absolute;left:0;top:10px;text-align:center;width:22px;line-height:22px;border-radius:50%;background:#293e55;color:#d3e2f5}
+#journey li.now:before{background:#c9f793;color:#0b1c2b}
+#journey li.now b{color:#c9f793}
+#journey p{font-size:13px;line-height:1.4;margin:4px 0;color:#ccdeed}
+#tripCal p{color:#ffdc91}
+@media(max-width:1470px){nav button{font-size:13px;padding-inline:6px}header{gap:10px}.shipHead{display:none}}
+@media(max-width:1230px){nav button svg{display:none}nav{gap:2px}header .brand{font-size:15px}}
+@media(max-width:1080px){#postcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){nav{overflow-x:auto;min-width:0}nav button{flex-shrink:0}}
+@media(max-width:760px){#journey{overflow:visible}#postcards{grid-template-columns:1fr}#trips{height:auto}.tripFilters>*{flex:1}}
+.intel{padding:0 12px;margin:6px 0;background:#0e1e30;border:1px solid #33495f;border-radius:9px;color:#e3effb}
+.intel summary{padding:11px 0;font-weight:600;cursor:pointer;font-size:14px}
+.intel[open] summary{color:#d4fcad;border-bottom:1px solid #304256;margin-bottom:9px}
+.intel>div{padding-bottom:10px;overflow:auto}
+.intel b,.intel small,.intel a{display:block;margin:9px 0;letter-spacing:normal;text-transform:none}
+.intel b{color:white;font-size:14px}.intel small{color:#b4cadf;font-size:12px}
+.intel button{padding:7px 10px;margin:3px;font-size:13px}
+.intel select{width:100%;margin-bottom:8px}
+.intel table{border-collapse:collapse;position:static;width:100%;font-size:13px}
+.intel th,.intel td{position:static;padding:7px 4px;white-space:normal;text-align:right;border-bottom:1px solid #293d51}
+.intel th{color:#95e4ef;font-size:12px}
+.intel td:first-child,.intel th:first-child{text-align:left}
+.intel canvas{width:100%;height:64px;display:block;position:static}
+#journey #tripLive[data-band="1"] b{color:#ffe358}
+#journey #tripLive:is([data-band="2"],[data-band="3"]) b{color:#ff7373}
+#journey #tripLive[data-band="3"] b{text-decoration:line-through}
+
+#postcards figure.tripLocation img{object-fit:fill;transform:none;filter:brightness(.85)}
+#postcards .tripLocation i{position:absolute;transform:translate(-50%,-50%);width:14px;height:14px;border:2px solid #142b30;border-radius:50%;background:#c6fb54;box-shadow:0 0 0 3px #fff,0 0 0 9px #bfff4055,0 0 20px #000}
+#postcards .tripLocation span{pointer-events:none}

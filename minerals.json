@@ -1,0 +1,172 @@
+{
+  "Feynmaline": {
+    "raw": 4922,
+    "ref": 0,
+    "gem": true
+  },
+  "Aphorite": {
+    "raw": 3768,
+    "ref": 0,
+    "gem": true
+  },
+  "Dolivine": {
+    "raw": 3769,
+    "ref": 0,
+    "gem": true
+  },
+  "Glacosite": {
+    "raw": 4924,
+    "ref": 0,
+    "gem": true
+  },
+  "Aluminum": {
+    "raw": 5853,
+    "ref": 5852,
+    "gem": false
+  },
+  "Corundum": {
+    "raw": 5888,
+    "ref": 5887,
+    "gem": false
+  },
+  "Titanium": {
+    "raw": 5988,
+    "ref": 5987,
+    "gem": false
+  },
+  "Ouratite": {
+    "raw": 0,
+    "ref": 5943,
+    "gem": false
+  },
+  "Hadanite": {
+    "raw": 3992,
+    "ref": 0,
+    "gem": true
+  },
+  "Beradom": {
+    "raw": 5703,
+    "ref": 0,
+    "gem": true
+  },
+  "Agricium": {
+    "raw": 5849,
+    "ref": 5848,
+    "gem": false
+  },
+  "Quantanium": {
+    "raw": 5950,
+    "ref": 4745,
+    "gem": false
+  },
+  "Aslarite": {
+    "raw": 5860,
+    "ref": 5859,
+    "gem": false
+  },
+  "Beryl": {
+    "raw": 5866,
+    "ref": 5865,
+    "gem": false
+  },
+  "Hephaestanite": {
+    "raw": 5911,
+    "ref": 5910,
+    "gem": false
+  },
+  "Tin": {
+    "raw": 5986,
+    "ref": 5985,
+    "gem": false
+  },
+  "Copper": {
+    "raw": 5886,
+    "ref": 5885,
+    "gem": false
+  },
+  "Quartz": {
+    "raw": 5953,
+    "ref": 5952,
+    "gem": false
+  },
+  "Silicon": {
+    "raw": 5973,
+    "ref": 5972,
+    "gem": false
+  },
+  "Iron": {
+    "raw": 5919,
+    "ref": 5918,
+    "gem": false
+  },
+  "Ice": {
+    "raw": 5954,
+    "ref": 0,
+    "gem": false
+  },
+  "Janalite": {
+    "raw": 4744,
+    "ref": 0,
+    "gem": true
+  },
+  "Taranite": {
+    "raw": 5981,
+    "ref": 5980,
+    "gem": false
+  },
+  "Laranite": {
+    "raw": 5924,
+    "ref": 5923,
+    "gem": false
+  },
+  "Tungsten": {
+    "raw": 5993,
+    "ref": 5992,
+    "gem": false
+  },
+  "Borase": {
+    "raw": 5871,
+    "ref": 5870,
+    "gem": false
+  },
+  "Riccite": {
+    "raw": 5957,
+    "ref": 5845,
+    "gem": false
+  },
+  "Bexalite": {
+    "raw": 5868,
+    "ref": 5867,
+    "gem": false
+  },
+  "Gold": {
+    "raw": 5908,
+    "ref": 5907,
+    "gem": false
+  },
+  "Stileron": {
+    "raw": 5978,
+    "ref": 5843,
+    "gem": false
+  },
+  "Savrilium": {
+    "raw": 5959,
+    "ref": 5846,
+    "gem": false
+  },
+  "Torite": {
+    "raw": 5990,
+    "ref": 5989,
+    "gem": false
+  },
+  "Sadaryx": {
+    "raw": 0,
+    "ref": 5704,
+    "gem": false
+  },
+  "Lindinium": {
+    "raw": 5928,
+    "ref": 5927,
+    "gem": false
+  }
+}

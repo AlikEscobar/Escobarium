@@ -1,9 +1,19 @@
-﻿STRUDEL  5.2.0   /   Navigation für Star Citizen Alpha 5.0.0   /   Windows x64
+﻿ESCOBARIUM 1.5   /   Strudel 5.7   /   Navigation für Star Citizen Alpha 5.0.0   /   Windows x64
 Stand 24.12.2026
+
+Für den Umstieg von 1.0, 1.4.x oder 1.5 Beta, die Fluglinien und das Logbuch zuerst Testflug.txt lesen.
+Für Vulkan und die drei HUD-Varianten siehe HUD.txt.
+HUD-Link.json enthält einen privaten Leseschlüssel. Nicht weitergeben.
 
 Diese Ausgabe konzentriert sich auf Navigation, Bodenziele, Erze und
 Schiffskomponenten. Du kannst direkt mit der Terminus-Demo starten.
 Die Karte und die Verzeichnisse funktionieren auch ohne Spiel.
+
+NEU IN 1.5
+
+Im Reiseführer findest du zehn Ziele in Stanton, neun in Pyro und fünf auf
+Nyx I. Zwölf Fotos, zwölf Karten mit Zielmarkierung, Texte und Routen liegen lokal vor. Weitere Fotos öffnen sich über externe Links. Testflug.txt führt durch
+den ersten Anflug. Bildnachweise und externe Artikel stehen in Bildquellen.txt.
 
 SCHNELLSTART
 
@@ -23,13 +33,12 @@ SCHNELLSTART
    Position ansehen. Ohne erkannte Welt bleibt die letzte Karte geöffnet.
    Beim Start ist Terminus voreingestellt. Der Kartenname allein ist also
    keine Bestätigung deiner Position.
-5. Als Pilot nahe der Oberfläche „/showlocation erfassen“ anhaken. Dann im
+5. Als Pilot nahe der Oberfläche im
    Spielchat /showlocation eingeben. Erst jetzt kann die Flugbahn beginnen.
-   Der türkisfarbene Pfeil zeigt deine geschätzte Position und den Bugkurs.
-   Nach spätestens drei Minuten neu messen. Die Anzeige erinnert dich
-   30 Sekunden vorher daran. Nach einem Sprung erneut /showlocation eingeben.
+   Der Positionspfeil zeigt deine geschätzte Position und den Bugkurs.
+   Ab 5 Minuten wird der Pfeil gelb, ab 10 Minuten rot. Ab 15 Minuten ist die Spur gestrichelt. Regelmäßig neu messen. Nach einem Sprung erneut /showlocation eingeben.
 
-ESCOBARIUM 1.0   /   ENTDECKEN UND MARKIEREN
+ESCOBARIUM 1.5   /   ENTDECKEN UND MARKIEREN
 
 Zum Ausprobieren Start.cmd öffnen und direkt „Javelin“ oben rechts in die
 Kartensuche tippen. Dazu brauchst du weder eine Spielverbindung noch die Demo.
@@ -81,9 +90,9 @@ auf derselben Oberfläche. Die Distanz gilt von dort zum gewählten Kartenpunkt.
 Vor dem Sprung prüfen, ob der Ort in deiner aktuellen Sitzung verfügbar ist.
 Bei Jumptown, Paradise Cove und Raven’s Roost sind die QT-Angaben uneindeutig.
 
-WECHSEL VON STRUDEL 5.1
+WECHSEL VON STRUDEL 5.1, 5.2 ODER 5.3
 
-Den Dienst in 5.1 beenden, 5.2 in einen eigenen beschreibbaren Ordner entpacken.
+Den bisherigen Dienst beenden, Escobarium 1.5 in einen eigenen beschreibbaren Ordner entpacken.
 Wenn du deine Daten mitnehmen willst, vor dem ersten Start die vorhandenen
 Dateien Ziele.json, Karte.json, language.txt und Flugbahnen.sqlite3 aus dem
 alten Ordner in den neuen kopieren. Sind noch Dateien mit den Endungen
@@ -106,10 +115,10 @@ KARTE UND MINING
   von 60 Sekunden nach der Messung. Gespeichert wird der Messort, auch
   wenn du inzwischen weitergeflogen bist. Ziele lassen sich in Ordnern
   mit Notizen ablegen und später mit einer neuen Messung anpeilen.
-• Die goldene Raute auf dem Kompass zeigt den Sollkurs. Die Navigation
+• Der hellblaue Zeiger im Kursband weist zum Sollkurs. Die Navigation
   steuert das Spiel nicht. Weitere Hinweise zum Windows-Overlay in HUD.txt.
 • „Flugbahnen“ passt den Ausschnitt an die bisherige Spur der angezeigten
-  Welt an. Weiße Punkte sind Messungen, türkis sind geschätzte Flugwege.
+  Welt an. Grüne Punkte sind Messungen, die farbigen Linien zeigen geschätzte Flugwege.
   „Suchbreite“ gibt die gesamte Breite des Streifens in Metern an. Das ist
   deine Planungshilfe, keine Bestätigung einer tatsächlichen Radarabdeckung.
 • „Erze vor Ort“ filtert nach der angezeigten Welt. Du kannst auch direkt
@@ -128,7 +137,7 @@ Die Karte von Nyx I ist sofort sichtbar. Für den Längengrad fehlt in den
 Quelldaten ein zuverlässiger Nullpunkt. Einmalig mit einem bekannten Ort abgleichen.
 
 1. Direkt an einem namentlich bekannten Ort auf Nyx I landen. Im Pilotensitz
-   bleiben, eine neue /showlocation-Messung mit aktiver Erfassung auslösen.
+   bleiben, eine neue /showlocation-Messung auslösen.
 2. „Ort zuordnen“ anklicken, genau diesen Ort suchen und auswählen. Innerhalb
    von 90 Sekunden „Übernehmen“ drücken. Δ ist nur der Nord-Süd-Abstand.
    Bei mehr als 2,5 km Abweichung wird der Abgleich gesperrt. Gleiche
@@ -166,11 +175,11 @@ Der Unterschied zwischen den Quellen ist keine gemessene Abweichung im Spiel.
 Angreiferanzeige sind in dieser Ausgabe weggelassen. Für die Übernahme beide
 Programme beenden. Im neuen, noch unbenutzten Ordner bei Bedarf Kopien von
 Ziele.json, Karte.json und language.txt aus 5.0.2 ablegen. Bei bereits
-genutzter 5.2 zuerst sichern. Alte Kartencaches werden nicht benötigt.
+genutzter Installation zuerst sichern. Alte Kartencaches werden nicht benötigt.
 
 In 5.0.2 eine noch offene Spur vor dem Beenden als JSON exportieren.
-In 5.2 über „…“ neben „Erze vor Ort“ und „Spur laden“ hinzufügen. Erfassung
-für diese Welt vorher beenden. Unterstützt werden Strudel-EN-1 mit Welt und
+In 1.5 über „…“ neben „Erze vor Ort“ und „Spur laden“ hinzufügen. Während einer laufenden Peilung für diese Welt
+zuerst die Telemetrie trennen. Unterstützt werden Strudel-EN-1 mit Welt und
 Bezugspunkt sowie Strudel-LL-2. Reine Relativspuren ohne Bezugspunkt und Demos
 lassen sich keiner Karte zuordnen. Mehrfacher Import fügt Kopien hinzu.
 Die Ausrichtung einer Nyx-I-Karte kommt aus der lokalen Karte.json.
@@ -185,27 +194,32 @@ DATEN UND BEENDEN
 
 Der lokale Dienst und der Spielclient kommunizieren nur über 127.0.0.1.
 Die Telemetrieverbindung zum Spiel auf Port 2942 ist lokal und unverschlüsselt.
-Die Passphrase wird im Arbeitsspeicher verarbeitet. Die Konsolenadresse
+Bei aktiviertem Speichern bleibt die Passphrase im Windows-Tresor.
+Über die Verbindungsansicht kannst du sie entfernen. Die Konsolenadresse
 enthält den Zugang zum Dienst. Weder Adresse noch Passphrase weitergeben.
-Bei aktiver Erfassung prüft die Anwendung kurze neue Zwischenablagetexte
-auf das Koordinatenformat. Andere Inhalte werden verworfen. Die letzten
+Ab Start.cmd prüft der Windows-Dienst automatisch den Anfang des Textes
+in der Zwischenablage auf XYZ, auch wenn Windows keine Änderung meldet.
+Bisherige Koordinaten dienen dabei nur zum Vergleich. Andere Inhalte werden
+verworfen. „XYZ ↓“ liest einmalig auf Knopfdruck, unabhängig vom automatischen Leser. Die letzten
 2.500 Messungen bleiben bis zum Leeren oder Beenden im Arbeitsspeicher.
 Flugbahnen, manuell gespeicherte Ziele und Einstellungen bleiben im
 Programmordner. Die App übermittelt deine Flugwerte an keinen externen Dienst.
 Der optionale UEX-Abruf lädt eine allgemeine Preisliste und hält sie für
 30 Minuten im Arbeitsspeicher. Links zu Motherlode öffnen eine externe Seite.
-Die mitgelieferten UEX-Preise stammen aus der Vorgängerversion. Prüfe das
+UEX-Spielerangebote werden über die Artikel-ID abgefragt. Details und
+Datenschutzhinweise zur optionalen Game.log in Testflug.txt. Prüfe das
 Meldedatum am jeweiligen Terminal. Preise und Fundorte können sich ändern.
 
 Zum Beenden die Schaltfläche rechts oben und „Dienst beenden“ verwenden
-oder in der Konsole Strg+C drücken. Nach rund zwölf Sekunden ohne Abruf
-pausiert die Zwischenablage-Erfassung. Das Schließen des Browsers allein
-beendet den Dienst nicht. Zur vollständigen Entfernung nach dem Beenden
-den Programmordner und selbst erstellte Exportdateien entfernen.
+oder in der Konsole Strg+C drücken. Beim Schließen des Browsers oder Trennen der
+Telemetrie läuft der Dienst einschließlich der lokalen XYZ-Prüfung weiter. Zur vollständigen Entfernung
+zuerst die gespeicherte Passphrase über die Verbindungsansicht löschen, dann
+den Dienst beenden und den Programmordner sowie eigene Exportdateien entfernen.
 
 Unabhängiges, kostenloses, inoffizielles Fanprojekt für Star Citizen.
 RSI und Cloud Imperium Games unterstützen dieses Projekt nicht.
-Fragen zu Bedienung, Support und Datenschutz bitte hier im Chat stellen.
+Support und Datenschutz über eine private Nachricht an den Herausgeber
+im ursprünglichen Discord- oder Chatverlauf. Keine persönlichen Daten öffentlich posten.
 Keine Zugangsdaten oder ungekürzten Sitzungslinks mitsenden.
 
 PRÜFUNG UND QUELLEN
@@ -218,6 +232,7 @@ Die Python-Protobuf-Bindings unter sc/ stammen unverändert aus Strudel
 5.0.2 und basieren auf dem SDK für Star Citizen Alpha 5.0.0. Eigene
 Anpassungen betreffen Client, Navigation, lokale Speicherung und Oberfläche.
 RSI-LICENSE.txt und die Hinweise unter runtime/ sind Bestandteil des Pakets.
+https://learn.microsoft.com/en-us/windows/win32/api/wincred/nf-wincred-credwritew
 https://github.com/cig-oss/starcitizen-sdk
 https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/
 https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/actorlocation/
@@ -252,7 +267,7 @@ Unveränderte Laufzeitumgebung aus 5.0.2 mit Python 3.12.10 embedded
 (Suchpfad um .. ergänzt), grpcio 1.71.0 und protobuf 5.29.6.
 Die jeweiligen Lizenzen liegen in runtime/ und den dist-info-Ordnern.
 
-Escobarium 1.0 nutzt Ortskategorien und Hinweise aus Star Citizen Location
+Escobarium 1.5 nutzt Ortskategorien und Hinweise aus Star Citizen Location
 Finder sowie Positionen und QT-Daten aus Quantum. Neue eigene Symbole,
 Kartensuche, Wegpunkte und Peilung. Die Zuordnung der QT-Daten erfolgt
 bei übereinstimmenden Namen und nahe beieinanderliegenden Positionen.
@@ -260,3 +275,29 @@ Hintergrund zum Javelin-Wrack und Community-Anflug auf Daymar
 https://robertsspaceindustries.com/galactapedia/article/VpMGDvX48N-daymar-stanton-2b
 https://www.odysseyinterstellar.org/odyssey/locations/crusader_daymar_javelin_wreck1
 https://starcitizen.tools/Raven%27s_Roost
+
+
+ERGÄNZENDE DATENQUELLEN   /   24.12.2026
+
+SCDB   https://api.sc-db.fr/mining/bodies
+Lokaler Auszug 5.0.0-live.13468618 mit Abbauarten und Gruppenanteilen.
+CitizenHQ   https://citizenhq.space/api/v1/mining/ores
+Daten via UEX Corp, SC Trade Tools, scunpacked & Star Citizen Wiki
+Verfahren aus /mining/methods. Stationswerte lokal aus UEX refineries_yields
+und bei manuellem Abruf aus /mining/yields für zugeordnete Rohstoff-IDs.
+Star Citizen Wiki   https://api.star-citizen.wiki/api/items
+Lokale Beispielrezepte aus 4.10.3. Weitere Baupläne werden auf Wunsch anhand
+von exaktem Komponentennamen, Objekt-ID und passender Version geladen.
+Abweichungen zu Alpha 5.0 im Spiel prüfen, bevor du Material beschaffst.
+Data: SC Market (sc-market.space)
+https://api.sc-market.space/api/public/prices/index.json
+CC BY 4.0   https://creativecommons.org/licenses/by/4.0/
+Ausgewählte Tageswerte und niedrigste Angebotspreise, verkürzt dargestellt.
+Es gibt nur bei eindeutiger Zuordnung einen Eintrag. Keine bestätigten Umsätze.
+Game data © Cloud Imperium Games. Aggregation and price data by SC Market.
+
+In den neuen Abschnitten ruft erst „Online abrufen“ Daten ab. Dabei gehen
+Artikelname oder öffentliche Artikel-ID an den jeweiligen Dienst. Die Antworten
+werden lokal im Arbeitsspeicher bis zum nächsten halbstündlichen Intervall
+wiederverwendet. Automatische UEX-Aktualisierung im bisherigen Preisfeld ist
+eine eigene Einstellung. Externe Links öffnen die jeweilige Website.

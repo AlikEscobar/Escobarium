@@ -38,6 +38,8 @@ for key,n in zip("1 1a 1b 1c 1d 2 2a 2b 2c 3 3a 3b 4 4a 4b 4c".split(),codes):
 for key,n in zip("1 2 3 4 5 5a 5b 5c 5d 5e 5f 6".split(),"Pyro1 Monox Bloom Pyro4 Pyro5 Ignis Vatra Adir Fairo Fuego Vuur Terminus".split()):
     aliases['pyro'+key]=n
 for i,k in enumerate("i ii iii iv v vi".split(),1):aliases['pyro'+k]=aliases['pyro'+str(i)]
+for key,name in [('никс1','Nyx I'),('никсi','Nyx I'),('терминус','Terminus'),('деймар','Daymar'),('дэймар','Daymar'),('херстон','Hurston'),('хёрстон','Hurston'),('микротек','microTech'),('левски','Levski')]:
+    if name in BODIES:aliases[key]=name
 aliases.update(nyx1='Nyx I',nyxi='Nyx I',nyxii='Nyx II',nyxiii='Nyx III',nyx2='Nyx II',nyx3='Nyx III')
 SYSTEMS={k.casefold():k for k in ('Nyx','Pyro','Stanton')}
 MISMATCH='Ortsname und Koordinaten widersprechen sich.'
@@ -166,7 +168,7 @@ class Track:
             g['hint']=s
             return g
         if self.reason:return hint(self.reason+' Mit /showlocation neu messen.')
-        if not live or age>180:return hint('Messung veraltet. /showlocation erneut eingeben.')
+        if not live:return hint('Messung veraltet. /showlocation erneut eingeben.')
         if target is None:return hint('Position erfasst. Punkt speichern oder Ziel wählen.')
         if self.fix['body']!=target['body']:return hint('Ziel liegt auf '+target['body']+'. Dort neu messen.')
         a=solve(self.fix,target)
@@ -177,5 +179,5 @@ class Track:
         if a['bearing'] is None:return hint('Zielnähe geschätzt. Mit /showlocation prüfen.' if a['distance']<50 and self.path else a['reason'])
         if error>=a['distance']:return hint('Ziel im möglichen Fehlerbereich. Neu messen und Sichtkontakt prüfen.')
         g['turn']=turn(a['bearing'],live['kurs'])
-        if error>a['distance']*.25 or age>90:return hint('Schätzung mit /showlocation korrigieren.')
+        if error>a['distance']*.25 or age>=600:return hint('Schätzung mit /showlocation korrigieren.')
         return hint('Vorwärts fliegen. Bei Seitwärtsflug oder Drift neu messen.')

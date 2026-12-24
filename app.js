@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id),txt=(id,s)=>$(id).textContent=s,fmt=(v,n=1)=>v==null?'—':Number(v).toLocaleString(locale(),{minimumFractionDigits:n,maximumFractionDigits:n}),el=(tag,s='')=>{let x=document.createElement(tag);x.textContent=s;return x},secs=[...document.querySelectorAll('main > section[data-name]')],nav=document.querySelector('nav')
 const L=s=>s.split('|')[lang]||s.split('|')[0]
 const iconPaths={
+ log:'M5 3h15v18H5zM3 7h4M3 12h4M3 17h4M10 11l2 2 5-5',
  compass:'M12 2 A10 10 0 1 0 12.01 2 M16.5 7.5 14 14 7.5 16.5 10 10 Z',
  pin:'M12 22S4.5 14.5 4.5 9.5a7.5 7.5 0 1 1 15 0C19.5 14.5 12 22 12 22Z M9.5 9.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',
  gem:'M2 9l5-6h10l5 6-10 12Z M2 9h20M12 21 8 9l4-6 4 6-4 12',
@@ -21,51 +22,33 @@ document.querySelectorAll('[data-icon]').forEach(x=>{x.innerHTML=icon(x.dataset.
 function notify(s){$('notice').querySelector('p').textContent=s;if(!$('notice').open)$('notice').showModal()}
 document.querySelectorAll('.x').forEach(b=>b.onclick=()=>b.closest('dialog').close())
 let rows=[],rev=-1,stop=false,demo=false,latest={},waitLive=false,uid='',book={points:[],selected:''},folderID='',editing='',changing=false,gCheck=null
-const pageIcons=['compass','pin','gem','chip']
+const pageIcons=['compass','pin','gem','chip','log','globe']
 function page(i){
  secs.forEach((s,j)=>{s.hidden=i!==j;nav.children[j]?.classList.toggle('active',i===j)})
- $('status').classList.toggle('active',i===4)
+ $('status').classList.toggle('active',i===6)
  if(i===1)showPoints()
+ if(i===4)logbook.open()
+ if(i===5)travel.open()
  if(i===0){atlas.markDirty();if(latest.status)render(latest)}
  if(i===2)lookup.openOre()
  if(i===3)lookup.openPart()
  window.scrollTo(0,0)
 }
-secs.slice(0,4).forEach((s,i)=>{const b=el('button');b.innerHTML=icon(pageIcons[i]);b.append(el('span',tr(s.dataset.name)));b.onclick=()=>page(i);nav.append(b)})
+secs.slice(0,6).forEach((s,i)=>{const b=el('button');b.innerHTML=icon(pageIcons[i]);b.append(el('span',tr(s.dataset.name)));b.onclick=()=>page(i);nav.append(b)})
 function ctx(id){let c=$(id),r=Math.min(2,devicePixelRatio);let w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}let g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return [g,w,h]}
 const metric=v=>v==null?'—':v>=1000?fmt(v/1000,v>=100000||v%1000===0?0:1)+' km':fmt(v,0)+' m'
 function line(a,b){let l=el('div');l.className='line';l.append(el('span',a),b instanceof Node?b:el('strong',b));return l}
 async function api(a){let res=await fetch(location.pathname,{method:'POST',body:JSON.stringify(a)});if(!res.ok)throw Error();return res.json()}
 
-function dial(h,turn){
- let [g,w]=ctx('ring');if(!w)return;g.translate(w/2,w/2);g.scale(w/500,w/500)
- function arc(r,a,b,c,l){g.beginPath();g.arc(0,0,r,a,b);g.strokeStyle=c;g.lineWidth=l;g.stroke()}
- let v=g.createRadialGradient(-46,-100,0,0,0,238);v.addColorStop(0,'#172832');v.addColorStop(.74,'#0e1c25');v.addColorStop(.94,'#10212a');v.addColorStop(1,'#1b3947')
- g.fillStyle=v;g.beginPath();g.arc(0,0,236,0,7);g.fill()
- arc(242,0,7,'#8dccf655',1);arc(236,0,7,'#b3d5eb88',1);arc(164,0,7,'#88c3e747',1)
- arc(156,0,7,'#030911',7);arc(156,0,7,'#3a5973',1)
- if(h==null)h=0
- g.textAlign='center';g.textBaseline='middle'
- for(let i=0;i<360;i+=2){g.save();let t=(i-(h||0))*Math.PI/180;g.rotate(t);g.fillStyle=i%10?'#60809d':'#d7efff';g.fillRect(-.85,-226,1.7,i%10?7:17)
- if(!(i%30)){g.translate(0,-188);g.rotate(-t);g.font=i%90?'15px Arial':'bold 22px Arial';g.fillStyle=i%90?'#acc5da':'#b4f7e9';g.fillText(compassLabels[lang][i/90]||i,0,0)}g.restore()}
- g.shadowColor='#56dfc2';g.shadowBlur=15;arc(237,-1.85,-1.29,'#59e0c3',3);g.fillStyle='#b8f5ff';g.beginPath();g.moveTo(-9,-238);g.lineTo(9,-238);g.lineTo(0,-211);g.fill()
- if(turn!=null){
-    let a=turn*Math.PI/180
-    g.shadowColor='#ffc579';g.shadowBlur=10;g.strokeStyle='#ffca81';g.lineWidth=4
-    g.beginPath();g.arc(0,0,234,-Math.PI/2,a-Math.PI/2,turn<0);g.stroke()
-    g.rotate(a);g.fillStyle='#ffca81';g.beginPath();g.moveTo(0,-248);g.lineTo(11,-230);g.lineTo(0,-209);g.lineTo(-11,-230);g.closePath();g.fill()
- }
-}
 function table(){
  txt('note',rows.length+tr(' Messungen · neueste 100 angezeigt'))
  let body=document.querySelector('tbody');body.replaceChildren()
  for(let r of rows.slice(0,100)){let rowEl=body.insertRow();for(let x of [new Date(r.zeit).toLocaleTimeString(locale()),r.body||'—',tr(r.quelle),fmt(r.kurs),r.x,r.y,r.z])rowEl.insertCell().textContent=x}
 }
-$('watch').onchange=e=>call({watch:e.target.checked})
 $('exit').onclick=()=>{if(confirm(tr('Dienst beenden und Messungen im Speicher löschen?'))){stop=true;call({stop:true});document.body.textContent=tr('Dienst beendet. Fenster schließen.')}}
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 $('clear').onclick=()=>{if(confirm(tr('Alle Messungen löschen?')))call({clear:true})}
-$('add').onclick=async()=>{if(await call({point:$('point').value}))$('point').value='';else alert(tr('Bitte die vollständige Coordinates-Zeile einfügen.'))}
+$('add').onclick=async()=>{if(await flight.paste($('point').value)){$('point').value='';$('measure').close()}else alert(tr('Bitte die vollständige Coordinates-Zeile einfügen.'))}
 $('save').onclick=()=>{
  if(!rows.length)return alert(tr('Noch keine Messungen.'))
  let cols='zeit quelle x y z delta ort schiff frame utc_ms alter_ms kurs tempo hoehe radar vertikal body'.split(' ')
@@ -99,9 +82,11 @@ function showPoints(){
  let entry=el('article',''),title=el('strong',p.name),buttons=el('div','');buttons.className='row'
  let select=el('button',book.selected===p.id?tr('Aktives Ziel'):tr('Anfliegen'));select.className='accent'
  select.onclick=async()=>{if(await dest('select',{id:p.id})){demo=false;render(latest);atlas.goPoint(p);page(0)}}
+ let fly=el('button',overlay.startLabel())
+ fly.onclick=async()=>{if(await dest('select',{id:p.id})){page(0);await overlay.navigate();atlas.goPoint(p)}}
  let edit=el('button',tr('Bearbeiten'));edit.onclick=()=>editor(p)
  let del=el('button',tr('Löschen'));del.onclick=()=>{if(confirm('„'+p.name+tr('“ löschen?')))dest('remove',{id:p.id})}
- buttons.append(select,edit,del)
+ buttons.append(select,fly,edit,del)
  let desc=el('div',''),symbol=el('i');symbol.innerHTML=poi.glyph(p.icon||'pin');title.prepend(symbol);title.className='pinTitle'
  desc.append(title,el('small',p.system+' / '+p.body+' · '+new Date(p.zeit).toLocaleString(locale())),el('code',p.map?tr('Kartenpunkt')+'   '+fmt(p.map.lat,5)+'°  '+fmt(p.map.lon,5)+'°':'X '+p.x+'   Y '+p.y+'   Z '+p.z),el('em',poi.name(p.icon||'pin')+' · '+poi.state(p.access||'unknown')))
  if(p.note)desc.append(el('p',p.note));if(q)desc.append(el('small',pathFor(p.folder)));entry.className='line';entry.append(desc,buttons);saved.append(entry)
@@ -151,7 +136,7 @@ function editor(p,m=null){
  }
  editing=p?.id||''
  document.querySelector('#form h2').textContent=p?tr('Punkt bearbeiten'):tr('Punkt speichern')
- document.querySelector('#form small').textContent=m?'Escobarium 1.0  /  '+tr('Kartenpunkt'):p?tr('Punktedatenbank'):tr('Letzte Messung')
+ document.querySelector('#form small').textContent=m?'Escobarium 1.5  /  '+tr('Kartenpunkt'):p?tr('Punktedatenbank'):tr('Letzte Messung')
  $('placeInfo').hidden=$('groundOnly').hidden=!!p||!!m
  $('mark').value=p?.name||m?.name||'';$('annotation').value=p?.note||m?.note||'';picker(p?p.folder||'':folderID)
  txt('commit',p?tr('Änderungen speichern'):tr('Speichern und auswählen'))
@@ -192,9 +177,9 @@ async function call(a={}){
   return s.ok
  }catch(err){if(stop)return false;if(id>=rendered){demo=false;render({status:'Offline',live:{}})}return false}
 }
-$('link').onclick=async()=>{let pw=$('pw').value.trim();$('pw').value='';if(pw){waitLive=true;demo=false;await call({pw})}else $('pw').focus()}
+$('link').onclick=async()=>{let pw=$('pw').value.trim();$('pw').value='';if(pw){waitLive=true;demo=false;await call({pw,remember:$('remember').checked})}else $('pw').focus()}
 $('pw').onkeydown=ev=>{if(ev.key==='Enter')$('link').click()}
-$('status').onclick=()=>page($('system').hidden?4:0)
+$('status').onclick=()=>page($('system').hidden?6:0)
 $('preview').onclick=()=>{demo=true;atlas.startDemo();page(0)}
 $('off').onclick=()=>{demo=false;waitLive=false;call({pw:''})}
 $('back').onclick=()=>{demo=false;render(latest)}
@@ -202,7 +187,8 @@ $('match').onclick=()=>{$('slider').value=Math.round(atlas.demo().nav.bearing)%3
 $('slider').oninput=()=>render(latest)
 function render(s){
  latest=s
- if(s.status==='Live'||s.watch)demo=false
+ logbook.sync(s.quest)
+ if(s.status==='Live'||(s.rows?.length&&s.rev!==rev&&rev>=0))demo=false
  const stale=s.status==='Live'&&s.age>1000
  const sim=demo?atlas.demo():null
  const d=sim?.live||(stale?{}:s.live||{}),g=sim?.nav||s.nav||{}
@@ -211,42 +197,57 @@ function render(s){
  $('status').classList.toggle('connected',s.status==='Live'&&!stale)
  txt('status',s.status==='Live'&&!stale?'Live':s.status==='Getrennt'?tr('Verbinden'):tr('System'))
  txt('message',stat);txt('debug',JSON.stringify(s.live,null,2))
- $('watch').checked=!!s.watch
+ const ready=s.watch&&s.clip!=='error'&&!s.clipStats?.stalled
+ const autoLabel=ready?'XYZ · Auto':s.status==='Offline'?'XYZ · Offline':'XYZ · …'
+ if($('xyzAuto').textContent!==autoLabel)txt('xyzAuto',autoLabel)
+ $('xyzAuto').classList.toggle('warn',!ready)
+ $('xyzAuto').title=L('Die lokale XYZ-Erfassung läuft bis zum Dienstende.|Локальное считывание XYZ работает до остановки службы.|Local XYZ capture runs until the service stops.|Lecture XYZ locale jusqu’à l’arrêt du service.|Lectura local de XYZ hasta detener el servicio.')
  if(s.rows){rows=s.rows;rev=s.rev;table()}
  if(!s.nav&&s.status==='Offline')rev=-1
  if(!demo&&g.selected!=null&&g.selected!==$('target').value){
     if(!changing&&gCheck!==g.selected){gCheck=g.selected;dest()}
  }else gCheck=null
+ flight.sample(d,s,demo,stale)
+ signals.update(d,demo)
+ $('planSaved').hidden=demo||!book.points.some(p=>p.id===book.selected&&p.geo)
+ overlay.sync(s.hudState);coach.update(s,d,g,demo,stale)
  atlas.update(s,d,g,demo)
+ travel.sync(s,d,g,demo)
  if(secs[0].hidden)return
  $('target').hidden=demo;$('sampleName').hidden=!demo;$('tools').hidden=demo;$('demoTools').hidden=!demo
- $('preview').hidden=!!s.watch||s.status==='Live';$('pin').disabled=demo||!g.geo||g.age>60
+ $('preview').hidden=s.status==='Live';$('pin').disabled=demo||!g.geo||g.age>60
  txt('source',demo?'DEMO':s.status==='Getrennt'?tr('Flugmonitor'):stat+(d.frame!=null?'  ·  '+s.age+' ms':''))
  txt('ship',d.schiff||L('Kein Schiff|Нет корабля|No ship|Aucun vaisseau|Sin nave'))
  txt('speed',fmt(d.tempo,0));txt('agl',fmt(d.radar,0));txt('course',d.kurs==null?'—':String(Math.round((d.kurs%360+360)%360)%360).padStart(3,'0')+'°')
  const turn=g.turn!=null&&d.kurs!=null
  txt('direction',turn?(Math.abs(g.turn)<.75?tr('Kurs halten'):(g.turn>0?'↷ ':'↶ ')+fmt(Math.abs(g.turn),0)+'° '+(g.turn>0?tr('rechts'):tr('links'))):(d.kurs==null?tr('Kein Kurs'):[tr('Nord'),tr('Nordost'),tr('Ost'),tr('Südost'),tr('Süd'),tr('Südwest'),tr('West'),tr('Nordwest')][(Math.round(d.kurs/45)+8)%8]))
- $('direction').classList.toggle('go',turn);dial(d.kurs,turn?g.turn:null)
+ $('direction').classList.toggle('go',turn)
  txt('range',metric(g.distance));txt('goal',g.bearing==null?'—':fmt(g.bearing)+'°')
  txt('diff',g.height==null?'—':(g.height>0?'+':'')+fmt(g.height,0)+' m')
- txt('age',g.age==null?'—':elapsed(Math.floor(g.age)))
+ txt('age',g.age==null?'—':g.age<60?elapsed(Math.floor(g.age)):'XYZ '+Math.floor(g.age/60)+':'+String(Math.floor(g.age%60)).padStart(2,'0'))
  let advice=message(g.hint)||L('Geschätzt aus dem Vorwärtsflug. Mit /showlocation korrigieren.|Оценка по курсу. Уточни через /showlocation.|Estimated from forward flight. Refresh with /showlocation.|Estimation en vol avant. Actualisez avec /showlocation.|Estimación en vuelo frontal. Actualiza con /showlocation.')
  if(demo)advice=L('Simulation auf Terminus. Die goldene Raute zeigt zum Ziel.|Демо на Терминусе. Золотой ромб указывает цель.|Terminus simulation. The gold diamond points to the target.|Simulation sur Terminus. Le losange doré indique la cible.|Simulación en Terminus. El rombo dorado indica el destino.')
  else if(!s.nav)advice=tr('Lokaler Dienst nicht erreichbar.')
  else if(s.status!=='Live'||stale)advice=L('Verbinde Star Citizen für die automatische Kartenwahl.|Подключи Star Citizen для автовыбора карты.|Connect Star Citizen to switch maps automatically.|Connectez Star Citizen pour changer de carte automatiquement.|Conecta Star Citizen para cambiar de mapa automáticamente.')
  else if(d.qt)advice=L('Quantumsprung · Aufzeichnung pausiert|Квантовый прыжок · запись приостановлена|Quantum travel · tracking paused|Saut quantique · tracé suspendu|Salto cuántico · registro pausado')
- else if(!s.watch)advice=L('Aktiviere die Erfassung und gib am Boden /showlocation ein.|Включи запись и введи /showlocation у поверхности.|Enable capture and enter /showlocation near the ground.|Activez la capture et saisissez /showlocation au sol.|Activa la captura e introduce /showlocation cerca del suelo.')
+ else if(!s.watch)advice=L('XYZ-Leser startet automatisch. Bei Bedarf Strg+V.|Чтение XYZ запускается автоматически. При необходимости нажми Ctrl+V.|XYZ capture starts automatically. Use Ctrl+V if needed.|Lecture XYZ automatique. Ctrl+V si besoin.|Lectura XYZ automática. Usa Ctrl+V si hace falta.')
  else if(g.mismatch)advice='XYZ ≠ '+tr('Telemetrie')+' · /showlocation'
  else if(g.issue&&rows[0])advice=message(g.issue)
- else if(g.geo&&g.age>=150)advice=L('Bitte erneut /showlocation eingeben. Die Schätzung endet in|Повтори /showlocation. Расчёт остановится через|Repeat /showlocation. Tracking pauses in|Relancez /showlocation. Pause du tracé dans|Repite /showlocation. La estimación se pausa en')+' '+Math.ceil(180-g.age)+' s'
+ else if(g.geo&&g.age>=600)advice=L('Erhöhte Abweichung möglich · mit /showlocation korrigieren.|Возможен снос · уточни через /showlocation.|Drift possible · refresh with /showlocation.|Dérive possible · actualiser avec /showlocation.|Posible desvío · actualiza con /showlocation.')
+ $('age').style.color=g.geo?flightAge.color(g.age):''
+ $('receipt').querySelector('i').style.backgroundColor=$('age').style.color
+ $('age').title=flightAge.label()
  if(s.storageError)advice=L('Speicherfehler. Schreibrechte und lokale Dateien prüfen.|Ошибка записи. Проверь права и файлы.|Storage error. Check permissions and local files.|Erreur de stockage. Vérifiez les fichiers locaux.|Error de almacenamiento. Revisa los archivos.')
- $('advice').classList.toggle('warn',!!s.storageError||!!g.mismatch||!!(g.geo&&g.age>=150))
+ $('advice').classList.toggle('warn',!!s.storageError||!!g.mismatch||!!(g.geo&&g.age>=600))
  txt('advice',advice)
+ flight.update(d,g,s,demo,turn?g.turn:null)
 }
 function refreshLang(){
- secs.slice(0,4).forEach((s,j)=>nav.children[j].querySelector('span').textContent=tr(s.dataset.name))
+ secs.slice(0,6).forEach((s,j)=>nav.children[j].querySelector('span').textContent=tr(s.dataset.name))
  if($('target').options.length)$('target').options[0].textContent=tr('Ziel auswählen')
- txt('connHelp',L('Die Karte folgt der Ortsmeldung. Für Flugbahnen nach dem Verbinden die Erfassung aktivieren und im Spielchat /showlocation eingeben. Die Flugbahnen bleiben lokal gespeichert.|Карта следует за местоположением. Включи запись и введи /showlocation в чате. Треки сохраняются на ПК.|The map follows location data. Enable capture and enter /showlocation in chat. Tracks are saved locally.|La carte suit votre position. Activez la capture et saisissez /showlocation. Les tracés restent sur le PC.|El mapa sigue la ubicación. Activa la captura y escribe /showlocation. Las rutas se guardan en el PC.'))
+ txt('connHelp',L('Die Erfassung startet automatisch. Für die Position /showlocation im Spielchat eingeben.|Замеры включены автоматически. Введи /showlocation в чате игры.|Capture starts automatically. Enter /showlocation in game chat.|Lecture automatique. Saisis /showlocation dans le chat du jeu.|Lectura automática. Escribe /showlocation en el chat del juego.'))
+ txt('planSaved',approach.label());$('planSaved').onclick=approach.saved
+ travel.translate();logbook.translate();coach.localize();journal.label();signals.ui();approach.renderPlan()
  poi.init();atlas.relabel();lookup.refresh();showPoints();table();if(latest.status)render(latest)
 }
 window.addEventListener('DOMContentLoaded',()=>{

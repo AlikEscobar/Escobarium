@@ -1,0 +1,121 @@
+﻿ESCOBARIUM 1.5    /    WINDOWS x64    /    24.12.2026
+Deutsch  ·  Русский  ·  English
+
+DE  |  Erste Schritte
+
+Escobarium zeigt Karten, Flugspuren, Aufgaben und Anflugkurse für Star Citizen.
+Die App läuft lokal. Sie steuert dein Schiff nicht. Das Fanprojekt ist kostenlos
+und unabhängig. Weder RSI noch Cloud Imperium Games betreuen es.
+
+1   Die alte Version mit Strg+C beenden. Entpacke die ganze Windows-ZIP
+    in einen neuen, beschreibbaren Ordner. Den bisherigen Ordner behalten.
+    Vor dem ersten Start bei Bedarf die Daten wie unten beschrieben kopieren.
+2   Start.cmd öffnen. Python ist in der Windows-Ausgabe enthalten.
+    Das Konsolenfenster offen lassen. Oben rechts die Sprache wählen.
+    Ohne Spiel kannst du „Demo testen“ und den Reiseführer ausprobieren.
+3   Im Spiel Options → Comms, FOIP, VR & Head Tracking → Game Telemetry
+    auf Yes stellen. Local Services Access auf Local Only lassen. Nur die
+    Game Telemetry Passphrase eingeben, dann „Verbinden“ wählen.
+4   Reiseführer → Stanton → Daymar → Crashed Javelin → Kurs setzen.
+    Im Spiel selbst zum vorgeschlagenen Quantum-Marker springen.
+    Als Pilot in Bodennähe /showlocation im Spielchat eingeben.
+    Das HUD zeigt bei gültigen Flugdaten die geschätzte Richtung.
+    Nach Sprüngen und vor der Landung erneut messen. Auf Nyx I zuerst
+    den bekannten Standort zuordnen. Details stehen in Testflug.txt.
+5   Zum Beenden im Verbindungsmenü „Dienst beenden“ oder in der Konsole
+    Strg+C wählen. Das Schließen des Browserfensters allein genügt nicht.
+
+Umstieg von 1.0, 1.4.x oder 1.5 Beta
+    Bei beendetem Dienst die vorhandenen Dateien in den frischen Ordner
+    kopieren. Die Liste steht am Ende dieser Datei. Niemals den alten Ordner
+    überschreiben. Den privaten HUD-Link bei Bedarf neu erstellen.
+
+Vor dem Start beachten
+    Der Dienst prüft während der gesamten Laufzeit lokal den Anfang des
+    Texts in der Zwischenablage auf XYZ. Andere Texte werden verworfen.
+    Game.log wird nur nach Auswahl gelesen. Messungen bleiben bis zum Leeren
+    oder Beenden im Speicher. Spuren, Ziele, Aufgaben und Einstellungen
+    bleiben im Ordner, bis du sie löschst. Wenn du das Speichern erlaubst,
+    liegt die Passphrase im Windows-Tresor. Alle Versionen teilen den Eintrag.
+    Zum Entfernen vor der Deinstallation „Passphrase löschen“ wählen.
+    Online-Abfragen an UEX, SC Market, CitizenHQ und Star Citizen Wiki sind
+    optional. Dabei sind die IP-Adresse und je nach Abfrage der Artikel
+    für den Dienst sichtbar. Flugwerte und Notizen bleiben auf dem PC.
+    Nur das Originalarchiv weitergeben. Keine lokalen Links oder Zugangsdaten
+    teilen. Support und Datenschutz per Privatnachricht an den Absender.
+    Für Details siehe Liesmich.txt, HUD.txt und Bildquellen.txt.
+
+RU  |  Быстрый старт
+
+Escobarium показывает карты, треки, задачи и курс к цели в Star Citizen.
+Управление кораблём остаётся за тобой. Это бесплатный независимый проект
+сообщества, который не поддерживается RSI или Cloud Imperium Games.
+
+1   Останови старую версию через Ctrl+C. Распакуй весь архив для Windows
+    в новую папку с правом записи. Сохрани старую папку. Для переноса данных
+    до первого запуска скопируй файлы из списка внизу. Обе версии должны
+    быть закрыты. Для виджета создай новую ссылку на HUD.
+2   Открой Start.cmd. В версии для Windows Python уже есть. Не закрывай
+    консоль. В правом верхнем углу выбери Русский. Без игры доступны
+    деморежим на вкладке «Навигация» и путеводитель.
+3   В игре открой Options → Comms, FOIP, VR & Head Tracking. Включи
+    Game Telemetry → Yes. Оставь Local Services Access → Local Only.
+    Вставь только Game Telemetry Passphrase и нажми «Подключить».
+4   Путеводитель → Stanton → Daymar → Crashed Javelin → Проложить курс.
+    Самостоятельно прыгни к предложенному квантовому маяку. У поверхности
+    в кресле пилота введи в чат /showlocation. По данным телеметрии HUD
+    покажет расчётный курс. После прыжка и перед посадкой повтори замер.
+    На Nyx I сначала приземлись у известного маяка, введи /showlocation
+    и в течение 90 секунд нажми «Выбрать ориентир». Укажи место посадки.
+5   Для выхода нажми «Остановить службу» в меню подключения или Ctrl+C
+    в консоли. Закрытие вкладки браузера не останавливает службу.
+
+Перед запуском
+    Пока служба работает, она локально проверяет начало текста в буфере
+    обмена на наличие XYZ. Остальной текст отбрасывается. Чтение Game.log
+    включается по желанию. Замеры хранятся в памяти до очистки или выхода.
+    Треки, цели, задачи и настройки сохраняются в папке до удаления.
+    Если включено сохранение ключа, он остаётся в диспетчере учётных
+    данных Windows и доступен другим версиям программы. Для удаления
+    воспользуйся меню подключения до удаления программы.
+    Запросы к UEX, SC Market, CitizenHQ и Star Citizen Wiki необязательны.
+    Сайт видит IP-адрес и при запросе товара его название или код.
+    Телеметрия и заметки остаются на компьютере. Передавай только исходный
+    архив. Не публикуй ссылки на локальную сессию или ключи. По вопросам
+    работы программы и конфиденциальности напиши отправителю лично.
+
+EN  |  Quick start
+
+This free, independent Star Citizen fan tool is not endorsed or supported
+by RSI or Cloud Imperium Games. You fly the ship. Guidance is an estimate.
+
+Close the previous service with Ctrl+C. Extract the full Windows ZIP into
+a new writable folder. Before first launch, optionally copy the files below
+from a stopped 1.0, 1.4.x or 1.5 beta installation. Keep your old folder.
+Run Start.cmd and leave the console open. Choose English at the top right.
+Try the demo or Travel guide → Stanton → Daymar → Crashed Javelin → Set course.
+Enable Game Telemetry in Options → Comms, FOIP, VR & Head Tracking.
+Keep Local Services Access set to Local Only. Connect with the Game Telemetry
+Passphrase. Fly to the listed marker. Type /showlocation in game chat near
+the surface as pilot. Refresh after jumps and before landing. Calibrate Nyx I
+once at a known landmark. Select Stop service or press Ctrl+C in the console.
+
+While running, the service checks the start of clipboard text locally for XYZ
+and discards unrelated text. Reading Game.log is optional. Measurements stay
+in memory until cleared or stopped. Tracks, waypoints, tasks and settings stay
+in the folder until deleted. The optional saved passphrase is shared across
+versions in Windows Credential Manager. Remove it in the connection menu.
+Optional lookups use UEX, SC Market, CitizenHQ and Star Citizen Wiki. They see
+your IP address and relevant item queries. Flight data and notes stay local.
+Only share the original archive. Keep local links and keys private. Contact
+the sender privately for support or privacy questions.
+
+DATENÜBERNAHME   /   ПЕРЕНОС ДАННЫХ   /   FILES TO COPY IF PRESENT
+    Ziele.json             Karte.json              Logbuch.json
+    language.txt           HUD-Einstellungen.json
+    Flugbahnen.sqlite3     Flugbahnen.sqlite3-wal  Flugbahnen.sqlite3-shm
+
+WINDOWS ZIP   /   Paketcheck.cmd
+    Optionaler Dateitest ohne Spielstart. Prüft die mitgelieferten Dateien.
+    Проверка комплекта файлов без запуска игры. Личные данные не нужны.
+    Optional offline check for missing or changed files. No game required.

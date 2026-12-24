@@ -188,3 +188,118 @@ th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white
 
 
 .escLegend{font-size:12px;color:#b9d1da;margin-top:8px}#layersPanel{z-index:9}#infoPoint{max-height:calc(100% - 141px);overflow:auto}
+/* Escobarium preview */
+#logChip{pointer-events:auto;font:12px var(--mono);max-width:41%;overflow:hidden;white-space:nowrap;display:block;text-overflow:ellipsis;background:#06151ded;color:var(--a);border-color:#315151;padding:7px 10px}
+#logHistory{max-height:210px;overflow:auto;margin:10px 0 14px}
+#logHistory button{display:block;width:100%;text-align:left;overflow:hidden;text-overflow:ellipsis;font-size:13px;border:0;border-bottom:1px solid var(--line);border-radius:0}
+#logHistory button small{color:var(--a);font-size:10px;margin-bottom:3px}
+#logHistory button:disabled{opacity:.79}
+#logControl .row{margin-bottom:10px;flex-wrap:wrap}
+#logControl p{font-size:13px}
+#planSaved{background:none;color:var(--a);padding:4px 8px;font-size:12px;margin-left:auto}
+#planner{background:linear-gradient(165deg,#102831,#0a1923 42%);padding:18px 20px;overflow:auto;min-width:0;border-left:1px solid var(--line)}
+#planner h2{font-size:21px;line-height:1.15;overflow-wrap:anywhere;margin:8px 0}
+#planner small,#planner p{font-size:11px;line-height:1.48}
+#planner p{color:var(--warm);margin:12px 0}
+#planner .line{font-size:12px;border-bottom:1px solid var(--line);padding:6px 0;gap:8px}
+#planner .line strong{white-space:nowrap}
+.planHead,.planBtns,.tradeSource{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.planHead small{margin-right:auto;color:var(--a)}
+#planner button{padding:3px 11px;font-size:19px}
+.planQuick{margin:12px 0;padding:9px 11px;background:#183338;border-radius:7px;display:grid;gap:3px;font-size:13px;color:var(--a)}
+.planQuick span,.planCheck,.leg span,.planBtns{font-size:12px;color:#b1c6d1}
+.leg{display:grid;gap:2px;margin:12px 0;padding-left:12px;border-left:2px solid var(--a)}
+.leg:nth-of-type(4){border-color:#8adffc}.leg:nth-of-type(5){border-color:var(--warm)}
+.leg b{font-size:15px;line-height:1.27}
+.leg small{color:var(--a);font:12px var(--mono)}
+.planBtns{margin:10px 0}
+#exitAlt{width:72px;padding:4px 8px}
+#courseCheck{color:var(--a);font-size:13px;margin:8px 0}
+#result{margin:14px 0 18px}
+#oreInfo h2{margin-bottom:10px}
+#oreInfo p{margin:10px 0 14px}
+.tradeTools,.bands{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.tradeTools{grid-template-columns:1.35fr 1fr 1fr auto;align-items:end;margin-bottom:13px}
+.tradeTools label{min-width:0;display:grid;grid-template-columns:100%;font-size:12px;color:#afc4ce;gap:5px}
+.tradeTools input,.tradeTools select,.tradeTools button{height:39px;font-size:14px}
+.priceBand{background:#0b1923;border:1px solid #2b444e;border-radius:9px;padding:13px;display:flex;flex-direction:column;gap:5px}
+.priceBand.best{background:#102e30;border-color:#305757}
+.priceBand small{font-size:10px;letter-spacing:.5px;line-height:1.35;min-height:26px}
+.priceBand b{font-size:clamp(15px,1.3vw,23px);line-height:1.25}
+.priceBand span,.uexStatus,.subtle{font-size:12px;color:#a6bbc7;line-height:1.5}
+.uexStatus,.subtle{margin:6px 0}
+.priceBand strong{font:13px var(--mono);padding-top:6px;margin-top:auto;border-top:1px solid var(--line);color:var(--warm)}
+.ticker{font-size:13px;flex-direction:row-reverse;color:#afc3cf;gap:7px}
+.tradeSource{margin-top:11px}
+.trades{border-top:1px solid var(--line)}
+.trades summary{padding:10px 0;color:#d6e6ec;font-size:14px;font-weight:600;list-style:revert}
+.trades summary:hover{color:var(--a)}
+.trades .scroll{max-height:265px}
+.trades td:first-child,.trades td:nth-child(4){white-space:normal;overflow-wrap:anywhere}
+.trades td:first-child{min-width:125px}
+.trades table{width:100%}
+.warn{color:#ffbd7b}
+@media(max-width:1100px){.tradeTools{grid-template-columns:1fr 1fr}.priceBand{padding:9px}.bands{gap:6px}.priceBand b{font-size:14px}#logChip{max-width:33%}}
+@media(max-width:940px){.bands{grid-template-columns:1fr}.priceBand{display:grid;grid-template-columns:1fr 1fr;align-items:center}.priceBand small{min-height:0}.priceBand strong{border:0;padding:0}.priceBand b{font-size:16px}}
+@media(max-width:760px){#logChip{position:absolute;bottom:40px;left:0;max-width:62%}#planner{overflow:visible}.tradeTools{grid-template-columns:1fr 1fr}.tradeTools button{white-space:normal;height:auto;min-height:39px}}
+.qualityGroup{display:flex;gap:4px;min-width:0}
+.qualityGroup select{flex:none;padding:5px;width:62px;color:var(--a)}
+.qualityGroup input{width:100%;padding-inline:7px}
+.planSwitch{font-size:12px;color:var(--dim);margin-top:11px}
+.jumpFind{float:right;margin-top:3px;font-size:13px;font-weight:500;letter-spacing:normal;color:var(--a)}
+#notice p{white-space:pre-line}
+#result .priceBand .warn{color:var(--warm)}
+@media(min-width:1101px){.tradeTools{grid-template-columns:1.28fr .94fr 1.35fr auto}}
+/* Escobarium 1.2 */
+#mapPane{grid-template-rows:auto minmax(0,1fr) auto}
+#connectStrip{display:flex;align-items:center;gap:14px;padding:12px 20px 12px 25px;background:linear-gradient(110deg,#13323a,#10222c 62%);border-bottom:1px solid #26424b;min-width:0}
+#connectText{flex:1;min-width:0;display:grid;gap:3px}
+#connectTitle{color:var(--warm);font-size:14px;letter-spacing:.25px}
+#connectStrip.good b{color:var(--a)}
+#connectHelp{font-size:12px;color:#c0d0da;line-height:1.55}
+#quickForm{min-width:260px;max-width:380px;flex:0 1 36%}
+#quickForm .row,#vaultControls .row{margin:0;gap:6px}
+#quickForm label,#vaultControls label{gap:7px;color:#c1d9e3;font-size:12px;margin-top:8px;cursor:pointer}
+#quickForm input[type=checkbox]{width:14px;height:14px;margin:0}
+#quickForm button,#quickForm input,#shortcut{font-size:13px;padding:8px 11px}
+#collapse{border:none;background:none;padding:7px;color:var(--dim);font-size:18px}
+#connectStrip.compact{padding-block:5px}
+#connectStrip.compact #connectText{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#shortcut{white-space:normal;color:var(--a);max-width:32%}
+#vaultControls .row{flex-wrap:wrap;margin-top:9px}
+#forget{color:var(--warm)}
+#overlayPanel{width:min(485px,94vw)}
+#overlayPanel .row,#journal .row{flex-wrap:wrap;gap:9px;margin:13px 0}
+#overlayPanel p,#journal p{margin:12px 0;font-size:13px;line-height:1.6}
+#overlayPanel .row select{flex:auto}
+#hudInfo{border-radius:8px;padding:11px 12px;background:#0b161f;overflow-wrap:anywhere}
+#hudInfo:not(.warn){color:var(--a)}
+#overlayBtn{display:inline-flex!important;padding:7px 9px;border-color:#2d4856;background:#10212c}
+#toolHint{position:fixed;max-width:min(275px,92vw);background:#10222c;color:#f0fafb;box-shadow:0 6px 22px #0006;z-index:1100;pointer-events:none;border:1px solid #467077;border-radius:7px;padding:7px 11px;font-size:13px}
+.rail button:nth-child(3){margin:0}
+.rail #lockShip{position:relative}
+#lockShip span{position:absolute;display:none;right:calc(100% + 6px);background:#0d252be8;color:var(--a);border:1px solid #357878;border-radius:6px;padding:5px 9px;font-size:12px}
+#lockShip.active span{display:block}
+#timeFilter{border:1px solid #37535d;background:#132732;font-size:13px}
+#timeFilter.active{color:var(--a);border-color:#3e9a94}
+#journal{width:min(610px,94vw)}
+#journal .ranges{display:flex;gap:5px;flex-wrap:wrap}
+#journal .ranges button{font-size:13px;padding:8px 10px}
+#journal .reports{display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr));margin:19px 0}
+.reports div{border:1px solid var(--line);border-radius:9px;padding:12px;background:#0c1a24}
+.reports b{color:var(--a);font:500 16px/1.35 var(--mono);display:block;margin-top:5px;overflow-wrap:anywhere}
+.reports small{font-size:10px;letter-spacing:.8px}
+#journal label{font-size:14px}
+.priceBand.clickPrice{position:relative}
+.priceBand.clickPrice:hover,.priceBand.clickPrice:focus-within{border-color:var(--a);background:#112e34}
+.priceBand .bestListing{color:var(--a);font-size:13px;padding:3px 0}
+.bestListing:after{content:'';position:absolute;inset:0}
+#trackMenu{z-index:9}
+@media(min-width:761px) and (max-width:1230px){.railfoot{gap:6px;padding-inline:9px}.railfoot button{padding-inline:6px}.width{padding-left:6px}.width input{width:63px}#trailFit span{display:none}#connectStrip{gap:7px;padding:10px 12px}#connectText{min-width:130px}#quickForm{min-width:226px}.rail{gap:5px}.rail button{height:36px;width:36px}}
+@media(max-width:1050px){#oreHere span{display:none}.railfoot .width span{display:none}#quickForm label{font-size:11px}.railfoot .right{gap:4px}#lockShip.active span{display:none}}
+@media(max-height:770px){.rail{gap:4px}.rail button{height:34px;width:34px}}
+@media(max-width:760px){#mapPane{height:auto;grid-template-rows:auto clamp(374px,56vh,590px) auto}#connectStrip{padding:10px 13px;flex-wrap:wrap;gap:8px}#quickForm{order:4;flex:1 0 100%;min-width:0;max-width:none}#connectText{min-width:50%}#quickForm .row{flex-wrap:wrap}.railfoot{flex-wrap:wrap;gap:4px}.railfoot button{padding:5px}#timeFilter{font-size:12px}.rail{gap:4px}#field .rail button{width:34px;height:34px}#overlayBtn{font-size:12px;padding:6px}#journal,#overlayPanel{padding:12px 15px}.reports div{padding:9px}#lockShip span{display:none!important}.railfoot .width{padding:0;border:none}.railfoot .width input{width:58px}.railfoot #trailFit i{display:none}}
+#field{grid-row:2}.railfoot{grid-row:3}
+#timeFilter{gap:0}
+#timeFilter span{white-space:pre}
+@media(max-width:1210px){#timeFilter span{display:none}}

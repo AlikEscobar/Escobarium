@@ -35,7 +35,7 @@ def guide(track,target,live,age):
     if not target or 'map' not in target:return track.guide(target,live,age)
     current=project(target,track.fix)
     ans=track.guide(current,live,age)
-    if current is None and live and not track.reason and age<180:
+    if current is None and live and not track.reason:
         ans['hint']='Zuerst die Karte über „Ort zuordnen“ kalibrieren.'
     for k in ('height','slant','angle'):ans.pop(k,None)
     return ans

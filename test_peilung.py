@@ -8,7 +8,8 @@ def surface(lat,lon,t=0,h=0):
  return p.classify(dict(zeit=datetime.fromtimestamp(1797800000+t,timezone.utc).isoformat(),x=6469339219.763+r*math.cos(a)*math.cos(b),y=-3794425469.167+r*math.cos(a)*math.sin(b),z=r*math.sin(a),quelle='Auto'))
 class Test(unittest.TestCase):
  def test_station(self):
-  r=p.classify(dict(x=-48118606005.139732,y=48502847526.996620,z=-100149.011474,quelle='Auto'))
+  _,x,y,z,radius,_=p.BODIES['Terminus']
+  r=p.classify(dict(x=x+radius+90000,y=y,z=z,quelle='Auto'))
   self.assertEqual(r['body'],'Terminus')
   self.assertTrue(p.ground_issue(r))
  def test_rotation(self):
@@ -37,7 +38,7 @@ class Test(unittest.TestCase):
   nav=tr.guide(surface(0,1),v,100)
   self.assertAlmostEqual(nav['distance'],math.pi*1e6/180-10000,places=3)
   self.assertAlmostEqual(nav['turn'],0,places=4)
-  self.assertNotIn('turn',tr.guide(surface(0,1),v,181))
+  self.assertIn('turn',tr.guide(surface(0,1),v,181))
  def test_climb(self):
   t=self.init(0)
   d=dict(kurs=0,hoehe=60,tempo=100,vertikal=60)

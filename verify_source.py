@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('archive', nargs='?', type=Path, help='Original 5.2 Windows ZIP')
+    parser.add_argument('archive', nargs='?', type=Path, help='Original Escobarium 1.5 Windows ZIP')
     args = parser.parse_args()
     manifest = (ROOT / 'source-files.sha256').read_text(encoding='ascii').splitlines()
     expected = {}
@@ -29,8 +29,8 @@ def main():
         with ZipFile(args.archive) as z:
             seen = set()
             for item in z.infolist():
-                name = item.filename
-                if item.is_dir() or name.startswith('runtime/') or name == 'Start.cmd':
+                name = item.filename.removeprefix("Escobarium-1.5/")
+                if item.is_dir() or name.startswith('runtime/') or name in ('Start.cmd', 'Paketcheck.cmd', 'SHA256SUMS.txt'):
                     continue
                 if name in seen or name not in expected:
                     errors.append(f'Duplicate or unexpected archive file: {name}')
