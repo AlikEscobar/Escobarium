@@ -1,0 +1,210 @@
+MIT License
+ 
+Copyright (c) 2026 Sammy (github.com/Sammmy1036)
+ 
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+ 
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+ 
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ 
+-------------------------------------------------------------------------------
+The Quantum community server
+ 
+The MIT License above covers Quantum's code: you may use, change and share it.
+It does not cover the Quantum community server at quantumsc.org (the "Server"),
+which is a separate service run by Quantum's developer, and gives no right to
+use it. Using the Server is governed by these terms and the Terms of Use at
+https://quantumsc.org/terms:
+ 
+  1. Official releases only. Only unmodified releases of Quantum published at
+     https://github.com/Sammmy1036/Quantum/releases may connect to the Server.
+     A modified copy, fork or derivative of Quantum, or any other program, must
+     not connect to the Server, whatever its license. If you build your own
+     version, point it at your own server (the "community_url" setting) or turn
+     community features off ("community_url": "off").
+ 
+  2. Quantum account required. Sending anything to the Server (price reports,
+     pictures, station positions, planet alignments, jobs, session stats,
+     Friend Map locations, squad stats, wish lists, calendars, gear loadouts,
+     personal inventory, goals, refinery orders, reputation tracking,
+     blueprint progress, craft queues, rock and wreck reports, messages, listings, org changes, org fleet and bank records) requires a Quantum account with its UEX name
+     linked. One person, one account.
+ 
+  3. No automated or bulk access. Don't call the Server's API or download its
+     map data from your own scripts or apps, copy its data in bulk, or get
+     around its rate limits, sign-ins or build checks, without written
+     permission from Quantum's developer.
+ 
+  4. Why. The Server holds other players' accounts, messages, trades and
+     community data. Limiting it to official, unmodified releases and signed-in
+     accounts is how that data is kept safe and how what players share is kept
+     trustworthy.
+ 
+  5. Enforcement. The Server checks which build of Quantum is connecting,
+     for its API and its map data downloads alike, and may refuse any build
+     or account that breaks these terms. Accounts can be suspended or banned
+     and builds blocked, without notice.
+ 
+Nothing here limits what the MIT License lets you do with the code itself.
+ 
+-------------------------------------------------------------------------------
+Third-party code and fonts
+ 
+Quantum includes or loads code from other projects, each under its own license:
+ 
+  - three.js (ui/vendor/three.min.js): MIT License, Copyright (c) 2010-2023
+    three.js authors. See ui/vendor/three.LICENSE.
+  - Ed25519 signature verification (updater.py): follows the reference
+    implementation in RFC 8032. Code components of IETF documents are
+    available under the Simplified BSD License, Copyright (c) IETF Trust and
+    the persons identified as the document authors.
+  - Orbitron (ui/fonts/Orbitron-*.ttf, used by the Location Clock and Death
+    Notice overlays):
+    SIL Open Font License 1.1, Copyright 2018 The Orbitron Project Authors. See
+    ui/fonts/Orbitron-OFL.txt.
+  - Fonts Michroma, Exo 2 and Inter, loaded from Google Fonts at run time:
+    SIL Open Font License 1.1.
+  - The Settings cog icon (ui/index.html) is drawn from Feather Icons
+    (https://feathericons.com), MIT License, Copyright (c) 2013-2023 Cole
+    Bemis.
+  - QR code encoder (the community server's admin page): written for
+    Quantum, following the approach of Project Nayuki's QR Code generator
+    library (https://www.nayuki.io/page/qr-code-generator-library), MIT
+    License, Copyright (c) Project Nayuki. "QR Code" is a registered trademark
+    of DENSO WAVE INCORPORATED.
+  - Cloudflare Turnstile (quantumsc.org's sign-up and forgotten-password
+    pages): a bot check loaded from Cloudflare, under Cloudflare's own terms.
+  - Python packages bundled into Quantum.exe, each under its own license:
+    Python (PSF License), pywebview (BSD 3-Clause), pyperclip (BSD 3-Clause),
+    Pillow (MIT-CMU License), pystray (GNU LGPL v3) and grpcio (Apache
+    License 2.0, used only for Game telemetry).
+ 
+-------------------------------------------------------------------------------
+Third-party data and trademarks
+ 
+The MIT License above covers Quantum's own code. Data Quantum downloads or
+ships keeps its own terms:
+ 
+  - Star Citizen Wiki (starcitizen.tools, api.star-citizen.wiki): ship data,
+    loadouts and pictures, personal gear, consumables, blueprints, missions,
+    Wikelo's orders, faction reputation ranks, resource locations and the
+    pages about places and services shown on place cards (such as hangars),
+    under CC BY-SA 4.0.
+  - UEX Corp (uexcorp.space): prices, trade data, vehicles and items, used
+    under UEX's API terms with each user's own token. Datarunner price reports
+    are sent to UEX under each user's own UEX account and UEX's rules.
+  - Valalol / Star-Citizen-Navigation and starnav: community navigation data,
+    under their own licenses.
+  - Roberts Space Industries (robertsspaceindustries.com): to verify an org,
+    the Quantum server reads that org's public RSI page. Ship upgrade (CCU)
+    prices and RSI store packs are read from RSI's website as a guest (no RSI
+    account), the way RSI's own Ship Upgrades and store pages ask for them. RSI's data stays RSI's, and
+    prices may change at any time.
+  - Star Citizen's game telemetry: the live data stream the game client serves
+    on the user's own PC. Quantum only reads it. It is not documented by Cloud
+    Imperium Games and may change or stop with any patch.
+  - The Impound (theimpound.com): the CCU page links to a search there when
+    RSI sells no upgrade. It is a separate store, not run by RSI or Quantum.
+  - Ship, component, gear and contract data (stats, loadouts, cargo,
+    rewards) extracted from the Star Citizen game files, the property of
+    Cloud Imperium Games, and downloaded from the Quantum server after each
+    patch.
+  - Manufacturer logos, downloaded at run time from the Star Citizen Wiki (and,
+    for the Vanduul, the Star Citizen Fandom wiki), the property of Cloud
+    Imperium Games, shown to identify each manufacturer.
+  - Planet and moon sizes, rotations and frames (game_bodies.json), 3D city
+    layouts, terrain, city lights, planet surfaces, station models and
+    Onyx Facility floor plans (downloaded from the Quantum server as map data) are built from the Star
+    Citizen game files, the property of Cloud Imperium Games, and are used
+    only to show those places on Quantum's map.
+  - Interface icons for component and vehicle types and for squad stats are
+    Star Citizen's own in-game icons, the property of Cloud Imperium Games,
+    used to match the game.
+ 
+-------------------------------------------------------------------------------
+Content users share
+ 
+Prices, station positions, pad sizes, planet alignments, pictures, shared
+routes, Friend Map locations, messages and what's shared in them (waypoints,
+loadouts, events, listings), marketplace listings, rock and wreck reports, org pages, logos and rank
+icons, org fleet, bank, stores and goal records, and public profiles are made by Quantum's users, and each user is responsible for
+what they share. By uploading a picture or logo, a user confirms they have the
+right to share it and agrees that it may be shown to other Quantum users.
+ 
+The server owner and their moderators can review, reject, replace or remove
+anything shared, take down listings, change a username, suspend or ban an
+account that misuses the service, and block builds of Quantum that break the
+terms above. A price report's screenshot is kept for the review team for 14
+days, then deleted. Shared data is provided as is, like the rest
+of the Software, and may be inaccurate or out of date.
+ 
+-------------------------------------------------------------------------------
+Marketplace
+ 
+The marketplace is for in-game trades paid in aUEC only. Real-money trades
+(dollars, PayPal, gift cards and the like) break Star Citizen's Terms of
+Service and are not allowed; listings that ask for them are taken down.
+ 
+Trades are between the players involved, who meet and hand over items in
+game. Quantum and its server owner are not a party to any trade and give no
+guarantee about any listing, player or trade. Escrow agents are volunteer
+players, not employees of Quantum; the optional escrow fee is paid in aUEC to
+the agent. Ratings and reports help players judge each other, but users trade
+at their own risk.
+ 
+-------------------------------------------------------------------------------
+Orgs, fleets and banks
+
+An org's bank, stores, fleet, ship loans, goals and event pay are records the
+org keeps for itself. aUEC, items and ships change hands in game, between
+players. Quantum and its server owner hold no aUEC, items or ships, are not a
+party to any loan, payout or contribution, and give no guarantee that a record
+matches what happened in game. Lending a ship or paying into an org is at the
+players' own risk.
+
+-------------------------------------------------------------------------------
+Privacy
+ 
+How Quantum and the Quantum server handle your data (accounts, usernames,
+friends and messages (including when a message was read), Friend Map
+locations, squads and squad stats, marketplace, ratings and reviews, orgs and
+their fleets, banks and stores, public profiles, jobs, session stats and earnings logs, wish lists,
+calendars, gear loadouts, personal inventory, goals, refinery orders,
+reputation tracking, blueprint progress, craft queues, rock and wreck reports, report screenshots, the build of Quantum you use,
+emails the server and the moderation team send, bug reports and any Game.log
+attached to one, backups and UEX keys) is
+described in the privacy policy at https://quantumsc.org/privacy. Game
+telemetry is read on your PC; only the session stats and earnings log worked
+out from it are sent, and only while you're signed in. While you're in a
+squad, the stats you choose to share are sent too; the server keeps them in
+memory for 20 seconds and never saves them.
+A Game.log is sent only with a bug report you choose to attach it to. The
+server checks that it is a Star Citizen log, keeps it for the team for 60
+days, then deletes it.
+Anyone running their own community server receives the same kinds of data
+and should handle them with the same care.
+ 
+Backups are a convenience, provided as is, with no guarantee that they will be
+available or complete. Keep your own copy of anything you can't afford to
+lose.
+ 
+-------------------------------------------------------------------------------
+Unofficial fan project
+ 
+Quantum is an unofficial fan project and is not affiliated with or endorsed by
+Cloud Imperium Games. Star Citizen(R), Roberts Space Industries(R) and Cloud
+Imperium(R) are registered trademarks of Cloud Imperium Rights LLC. microTech is
+a fictional company from the game; its name is used in the spirit of the game.

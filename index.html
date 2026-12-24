@@ -1,0 +1,107 @@
+<!doctype html><html lang="PREF"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Escobarium 1.0 · Strudel</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header>
+<div class="brand"><img src="/mark.svg" alt=""><b>STRUDEL</b><span>5.2</span></div>
+<nav></nav>
+<div class="right"><button id="overlayBtn">HUD</button><button id="full" title="Vollbild" aria-label="Vollbild" data-icon="full"></button>
+<details id="languages"><summary></summary><div id="options"></div></details><button id="status">Verbinden</button></div>
+</header>
+<main>
+<section data-name="Navigation" id="cockpit">
+<div id="mapPane">
+<div id="field">
+<canvas id="chart" aria-label="Planetenkarte" tabindex="0"></canvas>
+<div class="topwash"></div>
+<div class="mapTitle">
+<div class="escTitle"><b>Escobarium <i>1.0</i></b><small id="worldInfo"></small></div>
+<div class="worldChoice"><button id="pick" aria-haspopup="dialog"><span id="world"></span><i data-icon="down"></i></button><button data-icon="info" id="showLore" aria-label="Lore" title="Lore"></button></div>
+<p id="lore"></p></div>
+<div id="searchbar"><i data-icon="search"></i><input id="placeQuery" type="search" autocomplete="off" placeholder="Ort oder Kategorie"><div id="suggest" hidden></div></div>
+<div class="rail">
+<button id="dropPin" data-icon="pin" title="Kartenmitte markieren"></button><button id="follow" data-icon="follow" title="Position zentrieren"></button>
+<button id="whole" data-icon="globe" title="Weltkarte"></button>
+<button id="plus" data-icon="plus" title="Vergrößern"></button>
+<button id="minus" data-icon="minus" title="Verkleinern"></button>
+<button id="layers" data-icon="layers" title="Kartenebenen"></button>
+</div>
+<div id="layersPanel" hidden class="floating">
+ <small>Escobarium 1.0</small>
+ <select id="poiKind" aria-label="Kategorie"></select>
+ <select id="poiAccess" aria-label="Anflugart"></select>
+ <div class="escLegend">◆ QT &nbsp; · &nbsp; ⊘ <span>Ohne QT</span> &nbsp; · &nbsp; ! <span>Unklar</span></div><div id="filterCount"></div><button id="listPOI">Orte anzeigen</button>
+<label><input id="labels" type="checkbox" checked> Orte</label>
+<label><input id="caves" type="checkbox" checked> Höhlen</label>
+<label><input id="grid" type="checkbox" checked> Gradnetz</label>
+<label><input id="tracks" type="checkbox" checked> Flugbahnen</label>
+<label><input id="myPoints" type="checkbox" checked> Meine Punkte</label>
+<label><input id="localOnly" type="checkbox"> Relativansicht</label>
+<button id="calTrigger">Ort zuordnen</button>
+</div>
+<div id="credit"></div><div id="infoPoint" class="floating" hidden></div><button id="filterPill" hidden></button>
+<button type="button" id="mapMessage" hidden></button>
+<div id="lowerMap"><div id="scale"></div><button id="autoWorld" title="Automatische Erkennung"><i data-icon="signal"></i><span>Auto</span></button><span id="coordinates"></span></div>
+</div>
+<div class="railfoot">
+<button id="trailFit"><i data-icon="track"></i><span>Flugbahnen</span><strong id="mileage">0 km</strong></button>
+<label class="width"><span>Suchbreite</span><input id="widthM" type="number" step="50" min="0" max="50000" value="500"> m</label>
+<div class="right">
+<button id="oreHere"><i data-icon="gem"></i><span>Erze vor Ort</span></button>
+<button id="trackOpts" aria-label="Spur verwalten" data-icon="dots"></button>
+</div>
+<div id="trackMenu" hidden class="floating"><button id="exportTrack">Exportieren</button><button id="importTrack">Spur laden</button><button id="erase">Flugbahnen löschen</button></div>
+<input id="loadTrack" hidden type="file" accept=".json">
+</div>
+</div>
+<aside id="guidance">
+<div class="asideTitle"><small id="source"></small><b id="ship">—</b></div>
+<div id="dial"><canvas id="ring"></canvas><div class="center"><small>Istkurs</small><strong id="course">—</strong><span id="direction"></span></div></div>
+<div id="flightValues"><div><small>Tempo</small><b id="speed">—</b><em> m/s</em></div><div><small>Radarhöhe</small><b id="agl">—</b><em> m</em></div></div>
+<div id="guides">
+<div class="targetRow"><small>Bodenziel</small><button id="pin" title="Punkt speichern" data-icon="pin"></button></div>
+<select id="target" aria-label="Bodenziel wählen"><option value="">Ziel auswählen</option></select>
+<div id="sampleName" hidden>Blackrock Exchange</div>
+<div class="line"><span>Entfernung</span><strong id="range">—</strong></div>
+<div class="line"><span>Sollkurs</span><strong id="goal">—</strong></div>
+<div class="line"><span>Höhendifferenz</span><strong id="diff">—</strong></div>
+<div class="line"><span>Messung</span><strong id="age">—</strong></div>
+</div>
+<div class="sideBottom">
+<p id="advice"></p>
+<div id="tools"><button id="preview"><i data-icon="play"></i>Demo testen</button>
+<div id="watchline"><label title="Neue Koordinaten aus der Zwischenablage lesen"><input id="watch" type="checkbox"> /showlocation erfassen</label><button id="more" title="Messungen" data-icon="list"></button></div>
+</div>
+<div id="demoTools" hidden><label for="slider">Simulierter Kurs</label><input type="range" min="0" max="359" value="116" id="slider">
+<div class="row"><button id="match">Auf Ziel ausrichten</button><button id="back">Demo beenden</button></div></div>
+</div>
+</aside>
+</section>
+<section data-name="Ziele" id="points" class="library" hidden><small>Lokale Datenbank · Ziele.json</small><h1>Gespeicherte Punkte</h1>
+<div class="row"><input id="search" placeholder="Alle Ordner, Namen und Notizen durchsuchen"><button id="backup">Datenbank exportieren</button></div><div id="organizer"><aside><div id="folders"></div><button id="newFolder">＋ Unterordner</button><div class="row"><button id="renameDir">Umbenennen</button><button id="removeDir">Löschen</button></div></aside><div><small id="path"></small><div id="saved"></div></div></div><p>Kartenpunkte entstehen per Rechtsklick. Die Stecknadel neben „Bodenziel“ speichert die letzte Messung. Zum Wiederherstellen die Sicherung bei beendetem Programm als Ziele.json in den Programmordner kopieren.</p></section>
+
+<section data-name="Erze" id="minerals" class="library" hidden>
+<div class="subHead"><h1>Erze</h1><input type="search" id="oreTerm" placeholder="Erz oder RS-Signatur"><select id="where"></select></div>
+<div class="splitList"><div id="oreHits"></div><div id="oreInfo"></div></div>
+</section>
+<section data-name="Komponenten" id="components" class="library" hidden>
+<div class="subHead"><h1>Komponenten</h1><input type="search" id="partTerm" placeholder="Name oder Hersteller"><select id="kind"></select><select id="size"></select><select id="grade"></select></div>
+<div class="splitList"><div id="partHits"></div><div id="partInfo"></div></div>
+</section>
+<section data-name="System" class="library" id="system" hidden><small>Star Citizen Alpha 5.0.0 · 127.0.0.1:2942</small><h1>Verbindung</h1><p id="connHelp"></p><div class="split"><div><h2>Lokale Telemetrie</h2><p>Options → Comms, FOIP, VR & Head Tracking → Game Telemetry auf Yes. Local Services Access auf Local Only belassen. Game Telemetry Passphrase anklicken und hier einfügen.</p><div class="row"><input id="pw" autocomplete="off" type="password" placeholder="Telemetrie-Passphrase"><button class="accent" id="link">Verbinden</button><button id="off">Trennen</button></div><p id="message"></p><p>Am Boden /showlocation erfassen und speichern. Beim späteren Anflug das Ziel wählen und erneut messen. Die Schätzung gilt nur bei Vorwärtsflug. Strudel schätzt die Abweichung bei 5° Drift und 0,2 Sekunden Zeitversatz. Bei Seitwärtsflug oder Rückwärtsflug kann der Fehler erheblich größer sein.</p><button id="exit">Dienst beenden</button></div><div><h2>Diagnose</h2><pre id="debug"></pre><p>Die Passphrase bleibt im Arbeitsspeicher. Flugbahnen und gespeicherte Ziele bleiben lokal erhalten. Zum Stoppen „Dienst beenden“ verwenden. Nach dem Schließen des letzten Tabs pausiert die Erfassung nach rund 12 Sekunden. Der Dienst läuft weiter.</p><p>Unabhängiges, inoffizielles Fanprojekt. Keine Unterstützung durch RSI oder CIG. Details und Lizenzen in Liesmich.txt.</p></div></div></section>
+
+<dialog id="savePlace"><form id="form"><small>Letzte Messung</small><h2>Punkt speichern</h2><p id="placeInfo"></p><div id="mapRef" hidden></div><input required maxlength="55" id="mark" placeholder="z. B. Basis Nord" autocomplete="off"><div class="row"><select id="folder" aria-label="Ordner"></select><button type="button" id="newsub">＋ Unterordner</button></div><div class="row pinRow"><span id="pinGlyph"></span><select id="symbol" aria-label="Symbol"></select><select id="access" aria-label="Anflugart"></select></div><textarea id="annotation" rows="3" maxlength="1200" placeholder="Notiz, z. B. Landeplatz südlich der Basis"></textarea><p id="groundOnly">Nur feststehende Orte am Boden speichern. Verwende ausschließlich eine gerade im Spiel erzeugte /showlocation-Messung.</p><div class="row"><button id="commit" class="accent">Speichern und auswählen</button><button id="saveOnly" type="submit">Nur speichern</button><button type="button" id="cancel">Abbrechen</button></div></form></dialog>
+<dialog id="measure"><div class="row"><h2>Messungen</h2><button id="close">Schließen</button></div>
+<p>Im Cockpit die Erfassung aktivieren. An der Basis im Spielchat /showlocation eingeben und einen Punkt speichern. Später das Ziel wählen und an der eigenen Position /showlocation wiederholen. Die goldene Raute auf die türkise Spitze drehen. Unterwegs regelmäßig neu messen.</p>
+
+<p id="note"></p>
+<div class="scroll"><table><thead><tr><th>Zeit</th><th>Körper</th><th>Quelle</th><th>Kurs °</th><th>X (m)</th><th>Y (m)</th><th>Z (m)</th></tr></thead><tbody></tbody></table></div>
+<div class="row"><button id="save">CSV exportieren</button><button id="clear">Messreihe leeren</button></div>
+<details><summary>Koordinaten manuell prüfen</summary><p>Eingefügte Werte haben keine gesicherte Messzeit. Sie ersetzen die letzte Position und pausieren die Peilung bis zur nächsten automatischen Erfassung.</p><div class="row"><input id="point" placeholder="Coordinates: x:… y:… z:…"><button id="add">Prüfen</button></div></details>
+<p>Nur die erfassten Systemkoordinaten sind Messwerte. Die Schätzung nimmt Vorwärtsflug an. Für Weltraumstationen und systemübergreifende Flüge gibt es keine Bodenpeilung. Profilwerte aus Community-Daten, im Spiel prüfen.</p></dialog>
+
+<dialog id="picker"><div class="row"><h2>Planeten & Monde</h2><button class="x" data-icon="x" title="Schließen"></button></div><div id="worldList"></div></dialog>
+<dialog id="calibration"><div class="row"><h2 id="calTitle"></h2><button class="x" data-icon="x" title="Schließen"></button></div>
+<p id="calHint"></p><input type="search" id="calText" placeholder="Ort suchen"><select id="calList" size="7"></select><p id="calState"></p>
+<div class="row"><button id="calUndo">Zurücksetzen</button><button id="calOK" class="accent">Übernehmen</button></div></dialog>
+<dialog id="notice"><div class="row"><h2>Strudel</h2><button class="x" data-icon="x" title="Schließen"></button></div><p></p></dialog>
+</main>
+<script src="/worlds.js"></script><script src="/lore.js"></script><script src="/words.js"></script><script src="/i18n.js"></script><script src="/catalog.js"></script><script src="/markers.js"></script><script src="/discover.js"></script><script src="/atlas.js"></script><script src="/app.js"></script><script src="/lookup.js"></script><script src="/hud-ui.js"></script></body></html>

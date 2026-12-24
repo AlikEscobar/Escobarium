@@ -1,0 +1,262 @@
+﻿STRUDEL  5.2.0   /   Navigation für Star Citizen Alpha 5.0.0   /   Windows x64
+Stand 24.12.2026
+
+Diese Ausgabe konzentriert sich auf Navigation, Bodenziele, Erze und
+Schiffskomponenten. Du kannst direkt mit der Terminus-Demo starten.
+Die Karte und die Verzeichnisse funktionieren auch ohne Spiel.
+
+SCHNELLSTART
+
+1. Die ganze ZIP-Datei in einen neuen, beschreibbaren Ordner entpacken.
+   Start.cmd öffnen und das Konsolenfenster offen lassen. Python ist dabei.
+   Die Oberfläche öffnet sich im Standardbrowser. Falls sie sich nicht öffnet,
+   den vollständigen Link aus der Konsole in Edge oder Chrome einfügen.
+2. Unter „Navigation“ auf „Demo testen“ klicken. Mit dem Regler änderst du
+   den simulierten Kurs der MOLE. „Auf Ziel ausrichten“ steuert nur die Demo.
+   Der Demoflug wird nicht gespeichert und beeinflusst deine echten Bahnen nicht.
+3. Im Spiel unter Options → Comms, FOIP, VR & Head Tracking die Option
+   Game Telemetry auf Yes setzen. Local Services Access auf Local Only belassen.
+   Game Telemetry Actions wird nicht benötigt. Game Telemetry Passphrase
+   anklicken und in Strudel über „Verbinden“ einfügen. Kein RSI-Passwort eingeben.
+4. Bei „Auto“ schaltet Strudel auf die erkannte Welt um. Die Information
+   kommt aus der Ortsmeldung im Spiel. Die Karte lässt sich auch ohne
+   Position ansehen. Ohne erkannte Welt bleibt die letzte Karte geöffnet.
+   Beim Start ist Terminus voreingestellt. Der Kartenname allein ist also
+   keine Bestätigung deiner Position.
+5. Als Pilot nahe der Oberfläche „/showlocation erfassen“ anhaken. Dann im
+   Spielchat /showlocation eingeben. Erst jetzt kann die Flugbahn beginnen.
+   Der türkisfarbene Pfeil zeigt deine geschätzte Position und den Bugkurs.
+   Nach spätestens drei Minuten neu messen. Die Anzeige erinnert dich
+   30 Sekunden vorher daran. Nach einem Sprung erneut /showlocation eingeben.
+
+ESCOBARIUM 1.0   /   ENTDECKEN UND MARKIEREN
+
+Zum Ausprobieren Start.cmd öffnen und direkt „Javelin“ oben rechts in die
+Kartensuche tippen. Dazu brauchst du weder eine Spielverbindung noch die Demo.
+Die Suche wechselt zu Daymar und zeigt den Absturzort der UEES Flyssa.
+
+• Rechtsklick auf die Karte setzt eine eigene Markierung an die angeklickte
+  Stelle. Rechtsklick auf eine Beschriftung übernimmt die exakte Position
+  dieses Eintrags. Rechtsklick auf deinen eigenen Punkt öffnet die Bearbeitung.
+  Ohne Maus speichert die Stecknadel am Kartenrand die Kartenmitte.
+• Symbol, QT-Status, Name, Ordner und Notiz sind frei wählbar. „Nur speichern“
+  behält dein bisheriges Ziel bei. „Speichern und auswählen“ wechselt das Ziel.
+  Unter „Ziele“ kannst du deine Punkte bearbeiten, auswählen und löschen.
+• Die Stecknadel rechts neben „Bodenziel“ speichert dagegen deine letzte echte
+  /showlocation-Messung mit Höhe. Bei Kartenpunkten bleiben Höhe und ΔH offen.
+  Die Peilung wird aus deiner letzten Messung und den Kartenkoordinaten berechnet.
+  Für die aktuelle Position weiterhin im Spiel /showlocation eingeben.
+• Die Demo, Gasriesen und das relative Gradnetz sind für Kartenpins gesperrt.
+  Auf Nyx I kannst du bereits vor der Kalibrierung Kartenpunkte speichern.
+  Zur Peilung musst du dort erst den Längengrad zuordnen.
+• Unter „Kartenebenen“ Kategorie und Anflugart auswählen. „Orte anzeigen“
+  listet die passenden Einträge dieser Welt. Das × am Filter hebt ihn auf.
+  Mit nutzbarer Schiffsposition stehen die nächstgelegenen Treffer der Welt
+  oben. Entfernungen sind geschätzte Bodenstrecken zum Zeitpunkt deiner Suche.
+• Die Texteingabe durchsucht alle Welten, unabhängig von den Kartenfiltern.
+  Versuche „Fauna Terminus“, „Onyx S2B1“, „Fluss“, „Jumptown“, „Ghost Hollow“
+  oder „Lakeside Chairs“. Bei mehr als 120 Suchtreffern den Weltnamen ergänzen.
+  Ein Klick auf einen Eintrag zeigt Details und „Als Ziel speichern“.
+
+ZEICHENERKLÄRUNG
+
+Das große Symbol steht für die Art des Ortes, etwa Höhle, Wrack, Onyx-Anlage,
+Bergbau, Fluss oder Labor. Der kleine Zusatz zeigt den QT-Hinweis.
+
+  ◆    QT-Marker laut Community-Daten.
+  ⊘    Kein direkter QT-Marker verzeichnet. Den letzten Abschnitt selbst fliegen.
+  !    Die Angaben widersprechen sich. Im Spiel prüfen.
+  ?    Status unbekannt. Auf der Karte bleibt das Symbol ohne Zusatz.
+
+Die Karte zeigt 3.070 Punkte. Enthalten sind 922 Höhleneinträge, darunter
+55 mit Fauna-Hinweis, 120 Onyx-Anlagen und 46 Flusspunkte auf Hurston und
+microTech. Flusspunkte markieren einzelne Stellen, keine vollständigen Verläufe.
+„Community“ bündelt eine Auswahl interessanter Orte. Hinweise zu Fauna oder
+Fundorten sind keine Live-Meldung. Der QT-Status und die Sichtbarkeit in der
+Spielkarte sind verschiedene Eigenschaften. Ein Marker kann von Mission,
+Veranstaltung oder Spielversion abhängen. Strudel löst keinen Sprung aus.
+
+Der nahe QT-Punkt ist der laut Katalog nächstgelegene bezeichnete QT-Ort
+auf derselben Oberfläche. Die Distanz gilt von dort zum gewählten Kartenpunkt.
+Vor dem Sprung prüfen, ob der Ort in deiner aktuellen Sitzung verfügbar ist.
+Bei Jumptown, Paradise Cove und Raven’s Roost sind die QT-Angaben uneindeutig.
+
+WECHSEL VON STRUDEL 5.1
+
+Den Dienst in 5.1 beenden, 5.2 in einen eigenen beschreibbaren Ordner entpacken.
+Wenn du deine Daten mitnehmen willst, vor dem ersten Start die vorhandenen
+Dateien Ziele.json, Karte.json, language.txt und Flugbahnen.sqlite3 aus dem
+alten Ordner in den neuen kopieren. Sind noch Dateien mit den Endungen
+.sqlite3-wal oder .sqlite3-shm vorhanden, diese ebenfalls mitkopieren.
+Die Kopien nur bei beendetem Dienst und leerer Zieldatenbank anlegen.
+Kartenpunkte aus 5.2 verwenden ein neues Format. Ziele.json aus 5.2 daher
+nicht zurück in 5.1 kopieren. Die frühere Installation bleibt eigenständig.
+
+
+KARTE UND MINING
+
+• Auf den Namen oben links klicken, um einen Planeten oder Mond auszuwählen.
+  Damit pausiert die automatische Kartenwahl. „Auto aus“ schaltet sie wieder ein.
+  Das i zeigt die kurze Geschichte der Welt für etwa 14 Sekunden.
+• Per Maus verschieben und mit dem Mausrad zoomen. Rechts zentriert das
+  Fadenkreuz dein Schiff. Die Kugel zeigt die gesamte Oberfläche. Der
+  Ebenenschalter öffnet die Auswahl für Orte, Höhlen, Gradnetz und Spuren.
+• „Ort oder Kategorie“ zentriert die Karte auf einen bekannten Ort. Einen eigenen
+  Bodenpunkt speicherst du über die Stecknadel neben „Bodenziel“, innerhalb
+  von 60 Sekunden nach der Messung. Gespeichert wird der Messort, auch
+  wenn du inzwischen weitergeflogen bist. Ziele lassen sich in Ordnern
+  mit Notizen ablegen und später mit einer neuen Messung anpeilen.
+• Die goldene Raute auf dem Kompass zeigt den Sollkurs. Die Navigation
+  steuert das Spiel nicht. Weitere Hinweise zum Windows-Overlay in HUD.txt.
+• „Flugbahnen“ passt den Ausschnitt an die bisherige Spur der angezeigten
+  Welt an. Weiße Punkte sind Messungen, türkis sind geschätzte Flugwege.
+  „Suchbreite“ gibt die gesamte Breite des Streifens in Metern an. Das ist
+  deine Planungshilfe, keine Bestätigung einer tatsächlichen Radarabdeckung.
+• „Erze vor Ort“ filtert nach der angezeigten Welt. Du kannst auch direkt
+  nach einem Erz oder einer RS-Zahl suchen, etwa 3185 auf Terminus.
+  Mehrere Felsen können ein Signal ergeben. Eine Zahl allein identifiziert
+  kein Erz eindeutig. Fehlende Angaben im Datenbestand bedeuten nicht,
+  dass dort nichts zu finden ist. Ein Klick auf einen Welt-Namen im
+  Erzverzeichnis öffnet die zugehörige Karte.
+• Komponenten lassen sich nach Name, Hersteller, Typ, Größe und Grad filtern.
+  Helix II, FLTR, Surveyor und Delphi RS-20 sind Beispiele. Leere Angaben
+  erscheinen als Strich. Die Namen der Items entsprechen den englischen Daten.
+
+NYX I UND GENAUIGKEIT
+
+Die Karte von Nyx I ist sofort sichtbar. Für den Längengrad fehlt in den
+Quelldaten ein zuverlässiger Nullpunkt. Einmalig mit einem bekannten Ort abgleichen.
+
+1. Direkt an einem namentlich bekannten Ort auf Nyx I landen. Im Pilotensitz
+   bleiben, eine neue /showlocation-Messung mit aktiver Erfassung auslösen.
+2. „Ort zuordnen“ anklicken, genau diesen Ort suchen und auswählen. Innerhalb
+   von 90 Sekunden „Übernehmen“ drücken. Δ ist nur der Nord-Süd-Abstand.
+   Bei mehr als 2,5 km Abweichung wird der Abgleich gesperrt. Gleiche
+   geografische Breite allein beweist nicht, dass es der richtige Ort ist.
+3. Die Korrektur wirkt auch auf frühere Bahnen dieser Welt. Unter
+   Kartenebenen → Ort zuordnen lässt sie sich später zurücksetzen.
+   Ohne Zuordnung zeigt das Fadenkreuz die Spur in der Relativansicht auf
+   einem Gradnetz. Die Relativansicht über die Ebenen wieder ausschalten.
+
+Die Telemetrie liefert keine fortlaufenden absoluten XYZ-Koordinaten.
+Strudel nutzt die Zeit des Empfangs von /showlocation und rechnet anschließend
+mit Kurs, Geschwindigkeit, Steigrate, Höhe und Rotation der Welt weiter.
+Nur Vorwärtsflug wird angenähert. Bei Querflug, Drift, Rückwärtsflug und
+nach scharfen Kurven neu messen. Vor einer präzisen Landung Sichtkontakt
+prüfen. Bei fehlenden Flugdaten, entkoppeltem Flug in Bewegung, einem
+Quantumsprung, einem Schiffswechsel oder einer längeren Datenlücke wird
+die Schätzung unterbrochen. Widersprechen sich Ort und Koordinaten, wird
+keine neue Bahn begonnen. Neue Messungen starten getrennte Abschnitte.
+
+26 Reliefkarten aus Höhendaten, eine schematische Stadtkarte für ArcCorp
+und Übersichten für die Gasriesen Crusader und Pyro V. Für Gasriesen gibt
+es keine Bodenpeilung. Vuur ist vorläufig. Fuego wird gemäß dem verwendeten
+Profil ohne Rotation berechnet. Farbtöne und Schattierung dienen der Lesbarkeit.
+Bei starker Vergrößerung werden die begrenzten Rasterauflösungen sichtbar.
+
+Besonders auf Terminus bitte mit einem bekannten Bodenpunkt gegenprüfen.
+Die beiden Community-Quellen geben um rund 15 km verschiedene Mittelpunkte
+an. Für /showlocation bleiben die Koordinatenprofile von 5.0.2 erhalten.
+Der Unterschied zwischen den Quellen ist keine gemessene Abweichung im Spiel.
+„Ort zuordnen“ korrigiert nur die Länge, keine fehlerhaften Mittelpunkte.
+
+ÜBERNAHME AUS 5.0.2 UND SICHERUNG
+
+5.0.2 bleibt in seinem bisherigen Ordner. Altes Auktionshaus, Blacklist und
+Angreiferanzeige sind in dieser Ausgabe weggelassen. Für die Übernahme beide
+Programme beenden. Im neuen, noch unbenutzten Ordner bei Bedarf Kopien von
+Ziele.json, Karte.json und language.txt aus 5.0.2 ablegen. Bei bereits
+genutzter 5.2 zuerst sichern. Alte Kartencaches werden nicht benötigt.
+
+In 5.0.2 eine noch offene Spur vor dem Beenden als JSON exportieren.
+In 5.2 über „…“ neben „Erze vor Ort“ und „Spur laden“ hinzufügen. Erfassung
+für diese Welt vorher beenden. Unterstützt werden Strudel-EN-1 mit Welt und
+Bezugspunkt sowie Strudel-LL-2. Reine Relativspuren ohne Bezugspunkt und Demos
+lassen sich keiner Karte zuordnen. Mehrfacher Import fügt Kopien hinzu.
+Die Ausrichtung einer Nyx-I-Karte kommt aus der lokalen Karte.json.
+
+Die Flugbahnen bleiben pro Welt in Flugbahnen.sqlite3. Über „…“ kannst du
+sie einzeln exportieren oder nach Bestätigung für die angezeigte Welt
+löschen. „Messreihe leeren“ löscht nur die vorübergehende Liste der Messungen.
+Für eine vollständige Sicherung den Dienst beenden und den Programmordner
+inklusive der lokalen Daten kopieren. Die App sollte nur einmal pro Ordner laufen.
+
+DATEN UND BEENDEN
+
+Der lokale Dienst und der Spielclient kommunizieren nur über 127.0.0.1.
+Die Telemetrieverbindung zum Spiel auf Port 2942 ist lokal und unverschlüsselt.
+Die Passphrase wird im Arbeitsspeicher verarbeitet. Die Konsolenadresse
+enthält den Zugang zum Dienst. Weder Adresse noch Passphrase weitergeben.
+Bei aktiver Erfassung prüft die Anwendung kurze neue Zwischenablagetexte
+auf das Koordinatenformat. Andere Inhalte werden verworfen. Die letzten
+2.500 Messungen bleiben bis zum Leeren oder Beenden im Arbeitsspeicher.
+Flugbahnen, manuell gespeicherte Ziele und Einstellungen bleiben im
+Programmordner. Die App übermittelt deine Flugwerte an keinen externen Dienst.
+Der optionale UEX-Abruf lädt eine allgemeine Preisliste und hält sie für
+30 Minuten im Arbeitsspeicher. Links zu Motherlode öffnen eine externe Seite.
+Die mitgelieferten UEX-Preise stammen aus der Vorgängerversion. Prüfe das
+Meldedatum am jeweiligen Terminal. Preise und Fundorte können sich ändern.
+
+Zum Beenden die Schaltfläche rechts oben und „Dienst beenden“ verwenden
+oder in der Konsole Strg+C drücken. Nach rund zwölf Sekunden ohne Abruf
+pausiert die Zwischenablage-Erfassung. Das Schließen des Browsers allein
+beendet den Dienst nicht. Zur vollständigen Entfernung nach dem Beenden
+den Programmordner und selbst erstellte Exportdateien entfernen.
+
+Unabhängiges, kostenloses, inoffizielles Fanprojekt für Star Citizen.
+RSI und Cloud Imperium Games unterstützen dieses Projekt nicht.
+Fragen zu Bedienung, Support und Datenschutz bitte hier im Chat stellen.
+Keine Zugangsdaten oder ungekürzten Sitzungslinks mitsenden.
+
+PRÜFUNG UND QUELLEN
+
+Geprüft mit mathematischen Tests, einem simulierten gRPC-Datenstrom und
+Chromium. Der Praxistest unter Windows mit laufendem Spiel, Zwischenablage
+und nativem HUD steht aus. Die Daten sind eine Momentaufnahme für Alpha 5.0.
+
+Die Python-Protobuf-Bindings unter sc/ stammen unverändert aus Strudel
+5.0.2 und basieren auf dem SDK für Star Citizen Alpha 5.0.0. Eigene
+Anpassungen betreffen Client, Navigation, lokale Speicherung und Oberfläche.
+RSI-LICENSE.txt und die Hinweise unter runtime/ sind Bestandteil des Pakets.
+https://github.com/cig-oss/starcitizen-sdk
+https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/
+https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/sc-game-telemetry-v1/messages/actorlocation/
+
+Planetenprofile und Rotationsdaten aus Quantum von Sammy.
+Lizenz und Hinweise in Quellen-Quantum.txt.
+https://github.com/Sammmy1036/Quantum/blob/main/game_bodies.json
+https://github.com/Sammmy1036/Quantum/blob/main/locations.json
+
+Höhenraster und Ortsangaben aus Star Citizen Location Finder.
+Die Reliefdarstellung wurde für Strudel aus numerischen Höhenwerten berechnet.
+https://quattrobaje3na-png.github.io/Star-Citizen-Location-Finder/
+
+Erze, Orte, Signaturen, Komponenten und Bergbauwerte aus Motherlode.
+https://cryon.rocks/data/locations
+https://cryon.rocks/data/items
+https://cryon.rocks/data/gear
+Preisdaten von UEX über https://api.uexcorp.uk/2.0/
+Wikelo-Hinweis zum Metamaterial Test #146
+https://scuplift.com/de/blueprints/bp_craft_carryable_2h_cy_collectormaterial_001
+https://zakuul.horizongames.es/portal/guias/wikelo/elementos?elemento=metamaterial-test-146
+
+Die kurzen Weltbeschreibungen sind eigene Zusammenfassungen. Hintergrund
+aus der Galactapedia und den Reiseberichten von Roberts Space Industries.
+https://robertsspaceindustries.com/galactapedia
+https://robertsspaceindustries.com/en/comm-link/spectrum-dispatch/18253-Galactapedia-Update-July-2021
+https://robertsspaceindustries.com/en/comm-link/spectrum-dispatch/19575-Galactapedia-October-2023
+https://robertsspaceindustries.com/en/comm-link/transmission/17487-Travelers-Guide-To-The-Galaxy-Calliope-Clio-And-Euterpe
+https://robertsspaceindustries.com/en/comm-link/transmission/21475-Travelers-Guide-To-The-Galaxy-Nyx-I
+
+Unveränderte Laufzeitumgebung aus 5.0.2 mit Python 3.12.10 embedded
+(Suchpfad um .. ergänzt), grpcio 1.71.0 und protobuf 5.29.6.
+Die jeweiligen Lizenzen liegen in runtime/ und den dist-info-Ordnern.
+
+Escobarium 1.0 nutzt Ortskategorien und Hinweise aus Star Citizen Location
+Finder sowie Positionen und QT-Daten aus Quantum. Neue eigene Symbole,
+Kartensuche, Wegpunkte und Peilung. Die Zuordnung der QT-Daten erfolgt
+bei übereinstimmenden Namen und nahe beieinanderliegenden Positionen.
+Hintergrund zum Javelin-Wrack und Community-Anflug auf Daymar
+https://robertsspaceindustries.com/galactapedia/article/VpMGDvX48N-daymar-stanton-2b
+https://www.odysseyinterstellar.org/odyssey/locations/crusader_daymar_javelin_wreck1
+https://starcitizen.tools/Raven%27s_Roost

@@ -1,0 +1,26 @@
+﻿STRUDEL 5.2.0   /   Windows x64   /   HUD
+
+1. Star Citizen im rahmenlosen Fenster starten. Im exklusiven Vollbild kann
+   das Spiel das Overlay verdecken. Strudel über Start.cmd öffnen.
+2. Oben auf HUD klicken. Monitor und Größe wählen. Monitor 1 ist der primäre
+   Windows-Bildschirm. „Position“ wechselt zwischen oben und unten.
+3. „Demo“ zeigt einen simulierten Flug. Noch einmal „Demo“ drücken, um zur
+   echten Anzeige zu wechseln. Die Demo ist unabhängig von der Cockpit-Demo.
+4. Über „Verbinden“ die Telemetrie wie bisher aktivieren. Unter Navigation ein
+   gespeichertes Bodenziel wählen. „/showlocation erfassen“ aktivieren und
+   /showlocation im Spielchat eingeben. Das Browserfenster offen lassen.
+5. „HUD“ und „Einblenden“ wählen, falls ausgeblendet. Strg + Alt + F9
+   schaltet die Anzeige systemweit um und beendet die HUD-Demo. Falls der
+   Hotkey belegt ist, funktioniert der Schalter im Browser weiterhin.
+
+Die Mitte zeigt deinen Bugkurs. Die goldene Raute markiert den Zielkurs.
+Ein Pfeil am Rand weist zu einem Ziel außerhalb des sichtbaren Ausschnitts.
+Links oder rechts neben dem Drehwinkel steht die nötige Drehrichtung.
+~ bedeutet geschätzte Entfernung entlang der Oberfläche. ΔH ist die
+Höhendifferenz zum Ziel. Positiv bedeutet höher, negativ tiefer.
+Sekunden geben das Alter der letzten Positionsmessung an. Seitwärtsflug
+oder Drift können die Schätzung verfälschen. Mit /showlocation neu messen.
+Bei unbrauchbarer Peilung verschwindet der Richtungspfeil. Unter Navigation
+steht der genaue Grund. Das HUD liefert keine Kollisionswarnung.
+
+Bei Kartenpunkten wird die unbekannte Höhe als ΔH — dargestellt.
